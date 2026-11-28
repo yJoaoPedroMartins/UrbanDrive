@@ -1,0 +1,33 @@
+﻿=== UrbanDrive — Sprint 1: demonstração ===
+
+--- 1. Criação de objetos válidos ---
+Veículo #1 | Placa: ABC1D23 | Modelo: Fiat Mobi | Diária-base: R$ 120,50
+Veículo #2 | Placa: QWE4R56 | Modelo: Chevrolet Onix | Diária-base: R$ 100,00
+[OK] Placa normalizada (trim + maiúsculas)
+[OK] Modelo com espaços removidos
+[OK] Construtor reduzido aplica diária padrão
+
+--- 2. Validações no construtor ---
+[OK] Placa nula: ArgumentException -> A placa não pode ser nula ou vazia. (Parameter 'Placa')
+[OK] Placa vazia: ArgumentException -> A placa não pode ser nula ou vazia. (Parameter 'Placa')
+[OK] Placa só com espaços: ArgumentException -> A placa não pode ser nula ou vazia. (Parameter 'Placa')
+[OK] Modelo vazio: ArgumentException -> O modelo não pode ser nulo ou vazio. (Parameter 'Modelo')
+[OK] Id zero: ArgumentOutOfRangeException -> O identificador deve ser maior que zero. (Parameter 'Id')
+
+[OK] Id negativo: ArgumentOutOfRangeException -> O identificador deve ser maior que zero. (Parameter 'Id')
+
+[OK] Diária zero: ArgumentOutOfRangeException -> O valor-base da diária deve ser maior que zero. (Parameter 'ValorBaseDiaria')
+
+[OK] Diária negativa: ArgumentOutOfRangeException -> O valor-base da diária deve ser maior que zero. (Parameter 'ValorBaseDiaria')
+
+
+--- 3. Validações nas propriedades (setters) ---
+[OK] Alterar placa para vazia: ArgumentException -> A placa não pode ser nula ou vazia. (Parameter 'Placa')
+[OK] Placa original preservada após falha
+[OK] Alterar diária para valor válido
+[OK] Alterar diária para negativa: ArgumentOutOfRangeException -> O valor-base da diária deve ser maior que zero. (Parameter 'ValorBaseDiaria')
+
+[OK] Diária original preservada após falha
+
+=== Resultado: 16/16 verificações aprovadas ===
+
