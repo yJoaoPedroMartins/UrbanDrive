@@ -12,21 +12,44 @@ Sistema de gestão de mobilidade urbana (aluguel de veículos, patinetes e frota
 
 - .NET SDK 8.0
 
-## Executar
+## Como executar
+
+Na pasta raiz do repositório:
 
 ```bash
-dotnet build
-dotnet run --project src/UrbanDrive.App     # demonstração da Sprint 1
-dotnet test                                 # testes xUnit
+dotnet build                                 # compila a solução
+dotnet run --project src/UrbanDrive.App      # demonstração da Sprint 1
+dotnet test                                  # testes xUnit
 ```
 
-## Estrutura
+## Estrutura do projeto
 
-- `src/UrbanDrive.Models` — entidades (`Veiculo`)
-- `src/UrbanDrive.App` — aplicação de console
-- `tests/UrbanDrive.Tests` — testes automatizados
-- `docs/` — backlog, planejamento das sprints, diagramas e evidências
+```text
+UrbanDrive/
+├── src/
+│   ├── UrbanDrive.Models/        # entidades (Entities/Veiculo.cs)
+│   └── UrbanDrive.App/           # aplicação de console (Program.cs)
+├── tests/
+│   └── UrbanDrive.Tests/         # testes automatizados (xUnit)
+├── docs/
+│   ├── product-backlog.md        # Product Backlog (atualizado a cada sprint)
+│   ├── sprints/                  # planejamento e resultado de cada sprint
+│   ├── diagramas/                # diagramas de classes
+│   └── evidencias/               # saídas da demonstração e dos testes
+├── .gitignore
+└── README.md
+```
 
-## Status
+## Andamento das sprints
 
-Sprint 1 — modelagem inicial e encapsulamento.
+| Sprint | Tema | Situação |
+|--------|------|----------|
+| 1 | Modelagem inicial e encapsulamento | Concluída (ver [planejamento](docs/sprints/sprint-1.md)) |
+| 2 | Relacionamentos e membros estáticos | Em andamento |
+| 3 | Herança, polimorfismo e especialização | Pendente |
+| 4 | Abstração, interfaces e consolidação | Pendente |
+
+## Convenções do grupo
+
+- Commits no padrão Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`).
+- A `main` mantém sempre uma versão que compila; o trabalho é feito em branches (`feature/...`, `fix/...`, `docs/...`) e integrado por Pull Request com revisão de outro integrante.
