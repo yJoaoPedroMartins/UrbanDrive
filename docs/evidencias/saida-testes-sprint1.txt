@@ -1,0 +1,10 @@
+﻿> dotnet test tests\UrbanDrive.Tests\UrbanDrive.Tests.csproj
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  UrbanDrive.Models -> C:\Users\User\Documents\UrbanDrive-repo\src\UrbanDrive.Models\bin\Debug\net8.0\UrbanDrive.Models.dll
+  UrbanDrive.Tests -> C:\Users\User\Documents\UrbanDrive-repo\tests\UrbanDrive.Tests\bin\Debug\net8.0\UrbanDrive.Tests.dll
+Test run for C:\Users\User\Documents\UrbanDrive-repo\tests\UrbanDrive.Tests\bin\Debug\net8.0\UrbanDrive.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    27, Skipped:     0, Total:    27, Duration: 28 ms - UrbanDrive.Tests.dll (net8.0)
+
