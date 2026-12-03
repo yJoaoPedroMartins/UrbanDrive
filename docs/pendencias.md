@@ -1,6 +1,6 @@
 # Pendências por integrante — UrbanDrive
 
-> Atualizado em **01/12/2026**. Cada integrante marca `[x]` no próprio item quando o PR correspondente for mergeado na `validacao`.
+> Atualizado em **03/12/2026**. Cada integrante marca `[x]` no próprio item quando o PR correspondente for mergeado na `validacao`.
 > Responsáveis das sprints 3 e 4 são **sugestões**: só valem depois de aprovados no planejamento de cada sprint.
 
 ## Fluxo combinado
@@ -9,22 +9,26 @@
 
 ## Ações imediatas (bloqueiam o resto)
 
-| Ação | Quem | PR |
-|------|------|----|
-| Revisar o CI no GitHub Actions | Victor | [#6](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/6) |
-| Revisar as correções do `sprint-1.md` e confirmar a redação das horas | João | [#7](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/7) |
-| Aprovar (ou ajustar) a divisão da Sprint 2, o período e o responsável pelo acompanhamento | João e Victor | [#8](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/8) |
+| Ação | Quem | PR | Situação |
+|------|------|----|----------|
+| Revisar as correções do `sprint-1.md` | João | [#7](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/7) | ✅ aprovado e mergeado (03/12) |
+| Aprovar a divisão da Sprint 2 | João e Victor | [#8](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/8) | ✅ aprovado e mergeado (03/12) |
+| Mergear a análise técnica (já aprovada) | João | [#10](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/10) | aguardando merge |
+| Revisar o CI no GitHub Actions | Victor | [#6](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/6) | aguardando revisão |
+| Revisar este quadro de pendências | João ou Victor | [#9](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/9) | aguardando revisão |
+| Revisar a PB06 (Motorista–CNH) | João | [#11](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/11) | aguardando revisão |
+| Revisar o status da Sprint 2 | João | [#12](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/12) | aguardando revisão |
 
-A Sprint 2 só começa depois do merge do PR #8.
+A Sprint 2 começou com o merge do PR #8 (03/12/2026). O período ainda precisa ser definido pelo grupo.
 
 ## Gabriel Henrique Duarte Ferraz
 
-**Já entregue (aguardando revisão):** CI (#6), correções da Sprint 1 (#7), planejamento da Sprint 2 (#8).
+**Já entregue:** correções da Sprint 1 (#7, mergeado), planejamento da Sprint 2 (#8, mergeado), análise técnica (#10, aprovada). **Aguardando revisão:** CI (#6), este quadro (#9), PB06 (#11), status da Sprint 2 (#12).
 
-Sprint 2 (proposta do PR #8):
+Sprint 2 (aprovada no PR #8):
 - [ ] T01 — `CNH` (número, categoria, validade) com validações — PB06
 - [ ] T02 — `Motorista` criando e possuindo a própria `CNH` (composição) — PB06
-- [ ] T03 — Testes de `CNH` e `Motorista` — PB06
+- [ ] T03 — Testes de `CNH` e `Motorista` — PB06 _(T01–T03 em revisão no PR #11)_
 - [ ] T10 — Salvar evidências da Sprint 2 (`dotnet test` e demonstração)
 - [ ] Acompanhamento da Sprint 2 (preencher seções G e H com o grupo)
 - [ ] Revisar PRs de João e Victor
@@ -36,9 +40,9 @@ Sprints 3 e 4 (sugestão):
 
 ## João Pedro dos Santos Martins
 
-- [ ] Revisar o PR #7 e o PR #8
+- [x] Revisar o PR #7 e o PR #8
 
-Sprint 2 (proposta do PR #8):
+Sprint 2 (aprovada no PR #8):
 - [ ] T06 — `ConfiguradorSistema` com membros estáticos — PB08
 - [ ] T07 — Testes de `ConfiguradorSistema` — PB08
 - [ ] T09 — Atualizar a demonstração em console com os novos relacionamentos
@@ -51,9 +55,9 @@ Sprints 3 e 4 (sugestão):
 
 ## Victor Bryan Ferreira Lopes
 
-- [ ] Revisar o PR #6 e o PR #8
+- [ ] Revisar o PR #6 _(o #8 já foi aprovado pelo João)_
 
-Sprint 2 (proposta do PR #8):
+Sprint 2 (aprovada no PR #8):
 - [ ] T04 — `Frota` com adicionar, remover e listar veículos (agregação) — PB07
 - [ ] T05 — Testes de `Frota` — PB07
 - [ ] T08 — Diagrama de classes da Sprint 2 (`docs/diagramas/classes-sprint2.md`) — PB09
