@@ -5,7 +5,7 @@
 - **Grupo:** UrbanDrive — Trabalho Prático de POO (PUC Minas)
 - **Integrantes:** Gabriel Henrique Duarte Ferraz; João Pedro dos Santos Martins; Victor Bryan Ferreira Lopes
 - **Número da sprint:** 1
-- **Período:** 26/10/2026 a 01/11/2026 _(ajustar se o grupo combinou outras datas)_
+- **Período:** 26/10/2026 a 01/11/2026
 - **Responsável pelo acompanhamento:** João Pedro dos Santos Martins
 
 ## B. Objetivo da sprint
@@ -90,7 +90,7 @@ Total estimado: 15 h.
 
 - **O que funcionou bem?** As validações ficaram nos setters e o construtor reaproveita essas mesmas propriedades, o que evitou repetir regras. A demonstração em console também serviu como teste rápido do funcionamento.
 - **Quais foram as principais dificuldades?** (1) Os arquivos foram enviados ao GitHub como um `.zip`, então o código e a documentação não ficaram versionados de forma navegável. (2) Os testes foram escritos, mas não executados dentro da sprint, por falta de acesso aos pacotes do xUnit no ambiente em que foram gerados. (3) Só um integrante fez commits, sem branches e com mensagens genéricas, o que não atende ao padrão do enunciado. (4) A sprint só foi regularizada quando o grupo já estava na Sprint 4.
-- **O planejamento foi adequado ao esforço necessário?** O planejamento previa 15 h e 15 pontos, mas o tempo real não foi registrado. Tempo real gasto: `10 horas`. O maior desvio foi o esforço extra de organizar o repositório, que não estava previsto nas tarefas.
+- **O planejamento foi adequado ao esforço necessário?** O planejamento previa 15 h e 15 pontos. O tempo real não foi medido durante a sprint; a estimativa feita depois é de cerca de 10 h. O maior desvio foi o esforço extra de organizar o repositório, que não estava previsto nas tarefas.
 - **O que deverá ser melhorado na próxima sprint?** Cada integrante deve commitar a própria parte, em branch própria e com mensagem no padrão Conventional Commits. Toda alteração entra na `main` por Pull Request revisado por outro integrante, depois de rodar `dotnet test`. O grupo também deve registrar as horas reais de cada tarefa durante a sprint, não depois.
 
 ## Histórico de alterações deste documento
@@ -99,3 +99,4 @@ Total estimado: 15 h.
 |------|-----------|--------|
 | 31/10/2026 | Versão inicial (seções A a H, com G e H em rascunho). | Planejamento da Sprint 1. |
 | 27/11/2026 | Seções G e H preenchidas com a situação real; incluídos esta tabela e as pendências herdadas. Seções A a F mantidas como estavam. | Regularização da Sprint 1: o resultado real precisava ser registrado, sem alterar o plano original. |
+| 01/12/2026 | Removida a nota provisória do período (datas confirmadas); esclarecido na seção H que as 10 h são estimativa posterior, não medição. | Correções apontadas na revisão da branch `validacao`. |
