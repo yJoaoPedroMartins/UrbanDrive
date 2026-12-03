@@ -18,12 +18,13 @@
 | Revisar este quadro de pendências | João ou Victor | [#9](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/9) | aguardando revisão |
 | Revisar a PB06 (Motorista–CNH) | João | [#11](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/11) | aguardando revisão |
 | Revisar o status da Sprint 2 | João | [#12](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/12) | aguardando revisão |
+| Aprovar (ou ajustar) a divisão da Sprint 3 | João e Victor | [#13](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/13) | aguardando revisão |
 
 A Sprint 2 começou com o merge do PR #8 (03/12/2026). O período ainda precisa ser definido pelo grupo.
 
 ## Gabriel Henrique Duarte Ferraz
 
-**Já entregue:** correções da Sprint 1 (#7, mergeado), planejamento da Sprint 2 (#8, mergeado), análise técnica (#10, aprovada). **Aguardando revisão:** CI (#6), este quadro (#9), PB06 (#11), status da Sprint 2 (#12).
+**Já entregue:** correções da Sprint 1 (#7, mergeado), planejamento da Sprint 2 (#8, mergeado), análise técnica (#10, aprovada). **Aguardando revisão:** CI (#6), este quadro (#9), PB06 (#11), status da Sprint 2 (#12), planejamento da Sprint 3 (#13). **Adiantado sem PR** (aguarda a aprovação do #13): `feature/carro-patinete` (PB10), `feature/locacao` (estrutura da PB13) e `feature/carro-eletrico` (PB15, Sprint 4).
 
 Sprint 2 (aprovada no PR #8):
 - [ ] T01 — `CNH` (número, categoria, validade) com validações — PB06
