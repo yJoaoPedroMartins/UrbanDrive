@@ -1,3 +1,5 @@
+using UrbanDrive.Models.Configuracao;
+
 namespace UrbanDrive.Models.Entities;
 
 /// <summary>
@@ -68,6 +70,9 @@ public class Veiculo
         Placa = placa;
         Modelo = modelo;
         ValorBaseDiaria = valorBaseDiaria;
+
+        // Conta o veículo criado (membro estático compartilhado, Sprint 2).
+        ConfiguradorSistema.RegistrarVeiculo();
     }
 
     /// <summary>Construtor reduzido: usa um valor-base de diária padrão.</summary>
