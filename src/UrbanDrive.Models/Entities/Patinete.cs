@@ -57,6 +57,16 @@ public sealed class Patinete : Veiculo, IEletrico
     /// <inheritdoc />
     public void Recarregar() => NivelBateria = IEletrico.NivelMaximo;
 
+    /// <summary>
+    /// Sobrescrita (PB11): patinete é micromobilidade e fica isento da taxa de serviço,
+    /// então o valor é só <c>ValorBaseDiaria × dias</c>.
+    /// </summary>
+    public override decimal CalcularAluguel(int dias)
+    {
+        ValidarDias(dias);
+        return Arredondar(ValorBaseDiaria * dias);
+    }
+
     public override string ToString() =>
         $"{base.ToString()} | Patinete, autonomia de {AutonomiaKm} km, bateria em {NivelBateria}%";
 }

@@ -43,5 +43,23 @@ public class Carro : Veiculo
     {
     }
 
+    /// <summary>A partir desta quantidade de diárias o carro recebe o desconto de longo prazo.</summary>
+    public const int DiasParaDescontoLongoPrazo = 7;
+
+    /// <summary>Desconto aplicado em aluguéis de longo prazo (10%).</summary>
+    public const decimal DescontoLongoPrazo = 0.10m;
+
+    /// <summary>
+    /// Sobrescrita (PB11): usa o cálculo da classe base (diária × dias com a taxa de serviço)
+    /// e aplica 10% de desconto a partir de 7 diárias.
+    /// </summary>
+    public override decimal CalcularAluguel(int dias)
+    {
+        decimal valor = base.CalcularAluguel(dias);
+        return dias >= DiasParaDescontoLongoPrazo
+            ? Arredondar(valor * (1 - DescontoLongoPrazo))
+            : valor;
+    }
+
     public override string ToString() => $"{base.ToString()} | Carro de {QuantidadePortas} portas";
 }

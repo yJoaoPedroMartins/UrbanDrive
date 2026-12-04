@@ -1,3 +1,5 @@
+using UrbanDrive.Models.Configuracao;
+
 namespace UrbanDrive.Models.Entities;
 
 /// <summary>
@@ -68,6 +70,9 @@ public class Veiculo
         Placa = placa;
         Modelo = modelo;
         ValorBaseDiaria = valorBaseDiaria;
+
+        // Conta o veículo criado (membro estático compartilhado, Sprint 2).
+        ConfiguradorSistema.RegistrarVeiculo();
     }
 
     /// <summary>Construtor reduzido: usa um valor-base de diária padrão.</summary>
@@ -81,4 +86,51 @@ public class Veiculo
 
     public override string ToString() =>
         $"Veículo #{Id} | Placa: {Placa} | Modelo: {Modelo} | Diária-base: {ValorBaseDiaria:C2}";
+
+    // ---- Aluguel (Sprint 3 - PB11): CalcularAluguel com sobrescrita ----
+
+    /// <summary>
+    /// Calcula o valor do aluguel por <paramref name="dias"/> diárias:
+    /// <c>ValorBaseDiaria × dias × (1 + TaxaServico)</c>, arredondado em centavos.
+    /// É <c>virtual</c>: <see cref="Carro"/> e <see cref="Patinete"/> sobrescrevem com regras próprias.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">Quando <paramref name="dias"/> é menor ou igual a zero.</exception>
+    public virtual decimal CalcularAluguel(int dias)
+    {
+        ValidarDias(dias);
+        return Arredondar(ValorBaseDiaria * dias * (1 + ConfiguradorSistema.TaxaServico));
+    }
+
+    /// <summary>Garante que a quantidade de diárias é maior que zero.</summary>
+    protected static void ValidarDias(int dias)
+    {
+        if (dias <= 0)
+            throw new ArgumentOutOfRangeException(nameof(dias), dias, "A quantidade de dias deve ser maior que zero.");
+    }
+
+    /// <summary>Arredonda um valor em reais para duas casas (centavos).</summary>
+    protected static decimal Arredondar(decimal valor) =>
+        Math.Round(valor, 2, MidpointRounding.AwayFromZero);
+
+    // ---- Manutenção (Sprint 3 - PB12): sobrecarga de RealizarManutencao ----
+
+    /// <summary>Motivo usado quando a manutenção é feita sem informar descrição.</summary>
+    public const string MotivoManutencaoPadrao = "Revisão geral";
+
+    private readonly List<string> _historicoManutencoes = new();
+
+    /// <summary>Histórico das manutenções feitas no veículo (somente leitura).</summary>
+    public IReadOnlyList<string> HistoricoManutencoes => _historicoManutencoes.AsReadOnly();
+
+    /// <summary>Registra uma manutenção com a descrição informada. A descrição não pode ser nula, vazia ou só espaços.</summary>
+    public void RealizarManutencao(string motivo)
+    {
+        if (string.IsNullOrWhiteSpace(motivo))
+            throw new ArgumentException("O motivo da manutenção não pode ser nulo ou vazio.", nameof(motivo));
+
+        _historicoManutencoes.Add(motivo.Trim());
+    }
+
+    /// <summary>Registra uma manutenção genérica (reaproveita a versão com motivo).</summary>
+    public void RealizarManutencao() => RealizarManutencao(MotivoManutencaoPadrao);
 }
