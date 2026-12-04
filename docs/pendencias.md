@@ -13,7 +13,7 @@
 
 | Ação | Quem | PR | Situação |
 |------|------|----|----------|
-| Revisar as evidências da Sprint 3 (T12) | João ou Victor | [#34](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/34) | aguardando revisão |
+| Revisar as evidências da Sprint 3 (T12) | João ou Victor | [#34](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/34) | concluída (mergeado em 04/12) |
 | Revisar este quadro e o resultado da Sprint 3 | João ou Victor | [#31](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/31) | aguardando revisão |
 | Conferir as horas da Sprint 3 (registradas pela estimativa do planejamento) | Todos | #31 | cada um corrige a própria linha, se precisar |
 | Ler e aprovar a retrospectiva da Sprint 3 | Todos | #31 | preenchida, falta o grupo confirmar |
@@ -30,9 +30,9 @@
 | T09 — `ValorTotal` da `Locacao` (PB13) | João (planejado); feito pelo Gabriel | [#30](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/30) | concluída |
 | T10 — Diagrama da Sprint 3 (PB09) | Victor | [#32](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/32) | concluída |
 | T11 — Demonstração da Sprint 3 | Victor | [#33](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/33) | concluída |
-| T12 — Evidências da Sprint 3 | Gabriel | [#34](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/34) | em revisão |
+| T12 — Evidências da Sprint 3 | Gabriel | [#34](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/34) | concluída |
 | T13 — Revisão cruzada | Todos | — | concluída |
-| T14 — Resultado, retrospectiva e PR para a `main` | Todos | [#31](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/31) | resultado pronto; PR para a `main` depois do #31 e do #34 |
+| T14 — Resultado, retrospectiva e PR para a `main` | Todos | [#31](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/31) | resultado pronto; PR para a `main` depois do #31 |
 
 ## Sprint 4
 
