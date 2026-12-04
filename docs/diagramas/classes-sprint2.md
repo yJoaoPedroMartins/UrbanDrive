@@ -69,12 +69,19 @@ classDiagram
 
     class ConfiguradorSistema {
         <<static>>
-        membros estaticos (a definir na T06)
+        +decimal TaxaServicoPadrao$
+        -decimal _taxaServico$
+        -int _totalVeiculosCriados$
+        +decimal TaxaServico$
+        +int TotalVeiculosCriados$
+        +RegistrarVeiculo()$ void
+        +Reiniciar()$ void
     }
 
     Frota "1" o-- "0..*" Veiculo : agrega
     Motorista "1" *-- "1" CNH : composição
     CNH --> CategoriaCNH : usa
+    Veiculo ..> ConfiguradorSistema : registra a criação
 ```
 
 ## Legenda
@@ -82,7 +89,8 @@ classDiagram
 - `-` membro privado; `+` membro público; `~` membro `internal`; `$` membro estático.
 - **Composição (◆)** `Motorista` ◆— `CNH`: a CNH é criada pelo próprio `Motorista`, e o construtor dela é `internal`. Ela não existe sem o motorista nem é compartilhada entre motoristas.
 - **Agregação (◇)** `Frota` ◇— `Veiculo`: o veículo é criado fora da frota, pode sair dela, entrar em outra e continua existindo.
-- `ConfiguradorSistema` é uma classe com membros estáticos (T06, PB08). Seus membros serão detalhados aqui quando o PR dela for mergeado.
+- **Dependência (tracejada)** `Veiculo` ⇢ `ConfiguradorSistema`: o construtor completo de `Veiculo` chama `RegistrarVeiculo()` para atualizar o contador estático.
+- `ConfiguradorSistema` é uma classe estática (PB08): não é instanciada e guarda a taxa de serviço e o contador de veículos compartilhados por todo o sistema. `TaxaServicoPadrao` é uma constante (0,10).
 
 ## Regras de validação (novas)
 
@@ -95,9 +103,11 @@ classDiagram
 | `Frota` | `Nome` | não nulo, não vazio e não só espaços | `ArgumentException` |
 | `Frota` | `Adicionar` | veículo não nulo | `ArgumentNullException` |
 | `Frota` | `Adicionar` | id e placa ainda não presentes na frota | `InvalidOperationException` |
+| `ConfiguradorSistema` | `TaxaServico` | entre 0 e 1 | `ArgumentOutOfRangeException` |
 
 ## Origem do conteúdo
 
 - `Veiculo`: Sprint 1 (já na `validacao`).
 - `Frota`: PR #16.
+- `ConfiguradorSistema`: PR #18 (João).
 - `CNH`, `CategoriaCNH` e `Motorista`: PR #11 (Gabriel). Se o código mudar antes do merge, este diagrama deve ser ajustado.
