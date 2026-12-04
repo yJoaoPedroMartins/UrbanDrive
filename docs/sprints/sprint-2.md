@@ -71,16 +71,16 @@ Total estimado: 17 h. Cada integrante registra as **horas reais** de cada tarefa
 
 | Item ou tarefa | Responsável | Situação | Evidência | Horas reais | Observações |
 |----------------|-------------|----------|-----------|-------------|-------------|
-| PB06 / T01–T03 | Gabriel | [__] (PR aberto em 03/12) | PR #11; `CNH.cs`, `Motorista.cs`, `CategoriaCNH.cs`, `MotoristaCnhTests.cs` | [__] | 25 testes. A `CNH` tem construtor `internal` e só é criada pelo `Motorista` (composição). Implementada antes da aprovação do planejamento, numa branch sem PR, e enviada para revisão logo depois da aprovação. |
+| PB06 / T01–T03 | Gabriel | Concluído | PR #11; `CNH.cs`, `Motorista.cs`, `CategoriaCNH.cs`, `MotoristaCnhTests.cs` | [__] | 25 testes. A `CNH` tem construtor `internal` e só é criada pelo `Motorista` (composição). Implementada antes da aprovação do planejamento, numa branch sem PR, e enviada para revisão logo depois da aprovação. Aprovada pelo Victor e mergeada em 04/12. |
 | PB07 / T04–T05 | Victor | Concluído | PR #16; `Frota.cs`, `FrotaTests.cs` | [__] | 22 testes. Revisado por Gabriel e João e mergeado em 03/12. Sugestão da revisão ainda aberta: um teste para a lista somente leitura. |
 | PB08 / T06–T07 | João | Concluído | PR #18; `Configuracao/ConfiguradorSistema.cs`, `ConfiguradorSistemaTests.cs`, `AssemblyInfo.cs` | [__] | 11 testes. Contrato final: `TaxaServico` (0 a 1), `TotalVeiculosCriados`, `RegistrarVeiculo()` e `Reiniciar()`. O construtor de `Veiculo` passou a registrar cada veículo criado. O paralelismo dos testes foi desligado para evitar interferência entre testes que usam membros estáticos. Mergeado em 03/12 **sem revisão** de outro integrante. |
-| PB09 / T08 | Victor | [__] (PR aberto em 03/12) | PR #17; `docs/diagramas/classes-sprint2.md` | [__] | Diagrama em Mermaid com composição (◆) e agregação (◇). Ajuste pedido na revisão: detalhar os membros do `ConfiguradorSistema`. |
+| PB09 / T08 | Victor | [__] (aprovado em 04/12; falta o merge) | PR #17; `docs/diagramas/classes-sprint2.md` | [__] | Diagrama em Mermaid com composição (◆) e agregação (◇). Ajuste pedido na revisão (detalhar o `ConfiguradorSistema`) feito em 04/12 e aprovado pelo Gabriel. |
 | T09 | João | [__] | `src/UrbanDrive.App/Program.cs` | [__] | Em 04/12 a demonstração ainda mostrava só a Sprint 1. |
-| T10 | Gabriel | [__] | `docs/evidencias/saida-testes-sprint2.txt`, `saida-demonstracao-sprint2.txt` | [__] | Depende do merge do #11 e da T09. Total esperado depois do #11: 85 testes (27 da Sprint 1 + 22 + 11 + 25). |
-| T11 | Todos | Parcialmente concluído | Revisões nos PRs | [__] | Com CI (PR #6) desde 03/12, todos os PRs da sprint rodaram build, testes e demonstração. Revisões cruzadas: #7, #8, #9 e #10 (João), #6 e #13 (Victor), #16 (Gabriel e João). O #18 entrou sem revisão. |
+| T10 | Gabriel | [__] (depende da T09) | `docs/evidencias/saida-testes-sprint2.txt`, `saida-demonstracao-sprint2.txt` | [__] | Depende da T09. Saída atual do `dotnet test` na `validacao`: 85 testes, 85 aprovados (27 da Sprint 1 + 22 + 11 + 25). |
+| T11 | Todos | Parcialmente concluído | Revisões nos PRs | [__] | Com CI (PR #6) desde 03/12, todos os PRs da sprint rodaram build, testes e demonstração. Revisões cruzadas: #7, #8, #9 e #10 (João); #6, #11, #12, #13, #14, #15 e #20 (Victor); #16 (Gabriel e João); #17 (Gabriel). O #18 entrou sem revisão. |
 | T12 | Todos | Em andamento | Esta seção e o PR `validacao` → `main` (#19) | [__] | O PR #19 foi aberto em 03/12, antes de as tarefas acima terminarem. |
 
-**Pontos planejados:** 13. **Pontos entregues:** [__] (PB07 = 3 e PB08 = 3 já entregues; PB06 = 5 e PB09 = 2 aguardando merge).
+**Pontos planejados:** 13. **Pontos entregues:** [__] (PB06 = 5, PB07 = 3 e PB08 = 3 já entregues; PB09 = 2 aguardando merge).
 
 **Horas:** planejadas 17 h; reais [__] (soma da coluna acima).
 
