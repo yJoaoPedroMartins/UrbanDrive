@@ -1,0 +1,35 @@
+# Validação contínua: compila a solução, roda os testes xUnit e executa a
+# demonstração em console (que retorna código 1 se alguma verificação falhar).
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main, validacao]
+  workflow_dispatch:
+
+jobs:
+  build-e-testes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restaurar dependências
+        run: dotnet restore UrbanDrive.sln
+
+      - name: Compilar
+        run: dotnet build UrbanDrive.sln --no-restore --configuration Release
+
+      - name: Rodar testes
+        run: dotnet test UrbanDrive.sln --no-build --configuration Release --verbosity normal
+
+      - name: Executar demonstração em console
+        run: dotnet run --project src/UrbanDrive.App --no-build --configuration Release
