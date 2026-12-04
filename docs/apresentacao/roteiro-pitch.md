@@ -143,10 +143,10 @@ foreach (Veiculo v in frota.Veiculos)
 - **Três números:**
   - **[__]** testes automatizados (xUnit)
   - **100%** dos PRs com CI verde antes do merge (confirmar no GitHub antes de apresentar)
-  - **[__]** Pull Requests revisados por outro integrante
+  - **[__]** de **[__]** Pull Requests revisados por outro integrante (contagem real no fim; o PR #18 entrou sem revisão)
 - **Faixa do CI:** push → build → testes → demonstração ✓
 
-**Victor (~30 s):** "Cada push dispara o GitHub Actions, que compila, roda os testes e executa a demonstração. Se algo quebra, o PR não entra. Os testes também documentam as regras: CNH vencida, placa vazia, diária negativa."
+**Victor (~30 s):** "Cada push dispara o GitHub Actions, que compila, roda os testes e executa a demonstração. Se algo quebra, o PR fica vermelho e o grupo combinou não mergear até corrigir. Os testes também documentam as regras: CNH vencida, placa vazia, diária negativa."
 
 ## Slide 9 — Processo (fundo claro)
 
