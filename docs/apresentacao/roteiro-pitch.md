@@ -3,7 +3,7 @@
 > Modelo de apresentação imaginando o projeto **concluído** (sprints 1 a 4 entregues).
 > Duração-alvo: **7 minutos**, 12 slides, com as falas divididas entre os três integrantes.
 > Itens entre colchetes, como `[__]`, são números que só existirão no fim do projeto. Preencha com os valores reais, **nunca com estimativas**.
-> **Estado em 04/12/2026:** as sprints 1 a 3 estão concluídas e na `main`; a Sprint 4 está em andamento (PB14 em revisão no PR #36). O que depende da Sprint 4 (interfaces, `CarroEletrico`, menu) continua descrito como previsto.
+> **Estado em 04/12/2026:** as sprints 1 a 3 estão concluídas e na `main`; a Sprint 4 está em andamento (a PB14, `Veiculo` abstrata, já foi mergeada na `validacao` pelo PR #36). O que depende da Sprint 4 (interfaces, `CarroEletrico`, menu) continua descrito como previsto.
 
 ## Identidade visual sugerida
 
