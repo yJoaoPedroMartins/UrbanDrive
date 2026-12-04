@@ -67,11 +67,40 @@ Total estimado: 17 h. Cada integrante registra as **horas reais** de cada tarefa
 
 ## G. Resultado da sprint
 
-A preencher ao final da sprint, sem alterar as seções A a F.
+> **Rascunho preparado em 04/12/2026 a partir do histórico do repositório.** Os campos marcados com `[__]` dependem do grupo (período, horas reais) ou de tarefas ainda abertas. Os itens B a F acima são o planejamento original e **não foram alterados**.
+
+| Item ou tarefa | Responsável | Situação | Evidência | Horas reais | Observações |
+|----------------|-------------|----------|-----------|-------------|-------------|
+| PB06 / T01–T03 | Gabriel | [__] (PR aberto em 03/12) | PR #11; `CNH.cs`, `Motorista.cs`, `CategoriaCNH.cs`, `MotoristaCnhTests.cs` | [__] | 25 testes. A `CNH` tem construtor `internal` e só é criada pelo `Motorista` (composição). Implementada antes da aprovação do planejamento, numa branch sem PR, e enviada para revisão logo depois da aprovação. |
+| PB07 / T04–T05 | Victor | Concluído | PR #16; `Frota.cs`, `FrotaTests.cs` | [__] | 22 testes. Revisado por Gabriel e João e mergeado em 03/12. Sugestão da revisão ainda aberta: um teste para a lista somente leitura. |
+| PB08 / T06–T07 | João | Concluído | PR #18; `Configuracao/ConfiguradorSistema.cs`, `ConfiguradorSistemaTests.cs`, `AssemblyInfo.cs` | [__] | 11 testes. Contrato final: `TaxaServico` (0 a 1), `TotalVeiculosCriados`, `RegistrarVeiculo()` e `Reiniciar()`. O construtor de `Veiculo` passou a registrar cada veículo criado. O paralelismo dos testes foi desligado para evitar interferência entre testes que usam membros estáticos. Mergeado em 03/12 **sem revisão** de outro integrante. |
+| PB09 / T08 | Victor | [__] (PR aberto em 03/12) | PR #17; `docs/diagramas/classes-sprint2.md` | [__] | Diagrama em Mermaid com composição (◆) e agregação (◇). Ajuste pedido na revisão: detalhar os membros do `ConfiguradorSistema`. |
+| T09 | João | [__] | `src/UrbanDrive.App/Program.cs` | [__] | Em 04/12 a demonstração ainda mostrava só a Sprint 1. |
+| T10 | Gabriel | [__] | `docs/evidencias/saida-testes-sprint2.txt`, `saida-demonstracao-sprint2.txt` | [__] | Depende do merge do #11 e da T09. Total esperado depois do #11: 85 testes (27 da Sprint 1 + 22 + 11 + 25). |
+| T11 | Todos | Parcialmente concluído | Revisões nos PRs | [__] | Com CI (PR #6) desde 03/12, todos os PRs da sprint rodaram build, testes e demonstração. Revisões cruzadas: #7, #8, #9 e #10 (João), #6 e #13 (Victor), #16 (Gabriel e João). O #18 entrou sem revisão. |
+| T12 | Todos | Em andamento | Esta seção e o PR `validacao` → `main` (#19) | [__] | O PR #19 foi aberto em 03/12, antes de as tarefas acima terminarem. |
+
+**Pontos planejados:** 13. **Pontos entregues:** [__] (PB07 = 3 e PB08 = 3 já entregues; PB06 = 5 e PB09 = 2 aguardando merge).
+
+**Horas:** planejadas 17 h; reais [__] (soma da coluna acima).
+
+### Fora do planejamento, mas entregue na sprint
+
+- CI no GitHub Actions (PR #6): build, testes e demonstração em todo push e PR.
+- Quadro de pendências por integrante (PR #9) e análise técnica das sprints 2 a 4 (PR #10).
+- Propostas de planejamento das sprints 3 e 4 (PRs #13 e #14) e roteiro do pitch (PR #15).
 
 ## H. Retrospectiva
 
-A preencher ao final da sprint.
+> **A preencher pelo grupo.** Abaixo estão fatos da sprint que podem servir de ponto de partida para a conversa; não são conclusões.
+
+- **O que funcionou bem?** [__]
+  - _Fatos para discutir:_ o CI passou a validar todos os PRs; as tarefas foram divididas por PR com revisão cruzada; os três integrantes têm commits próprios nesta sprint.
+- **Quais foram as principais dificuldades?** [__]
+  - _Fatos para discutir:_ um integrante não consegue usar o Git no computador e trabalhou pelo editor do GitHub; o contrato do `ConfiguradorSistema` mudou em relação à sugestão da análise técnica, o que exigiu ajustar os documentos das sprints seguintes; o período da sprint não foi definido no planejamento.
+- **O planejamento foi adequado ao esforço necessário?** [__] (comparar 17 h planejadas com as horas reais)
+- **O que deverá ser melhorado na próxima sprint?** [__]
+  - _Fatos para discutir:_ nenhum PR entrar sem a revisão de outro integrante (o #18 entrou sem); abrir o PR para a `main` só depois de todas as tarefas da sprint; definir o período no planejamento.
 
 ## Histórico de alterações deste documento
 
@@ -79,3 +108,4 @@ A preencher ao final da sprint.
 |------|-----------|--------|
 | 01/12/2026 | Versão inicial (proposta de planejamento). | Planejamento da Sprint 2. |
 | 03/12/2026 | Status alterado de proposta para em andamento. | Divisão aprovada no PR #8. |
+| 04/12/2026 | Rascunho do resultado (G) e da retrospectiva (H). | Preparação do fechamento da sprint. |
