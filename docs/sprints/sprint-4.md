@@ -1,6 +1,6 @@
 # Planejamento da Sprint 4 — UrbanDrive
 
-> **Status: proposta.** A divisão de responsáveis (seção D) precisa ser aprovada pelo grupo no Pull Request deste documento antes de as tarefas começarem. Os responsáveis seguem as sugestões do quadro de pendências (`docs/pendencias.md`).
+> **Status: planejada.** Divisão aprovada no PR #14 (04/12/2026). A sprint começa depois do fechamento da Sprint 3; PB15 (#26) e o rascunho da PB17 (#27) já estão em revisão.
 
 ## A. Identificação
 
