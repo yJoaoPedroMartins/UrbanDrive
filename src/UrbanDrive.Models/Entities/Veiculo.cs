@@ -4,10 +4,11 @@ namespace UrbanDrive.Models.Entities;
 
 /// <summary>
 /// Representa um veículo gerenciado pelo UrbanDrive.
-/// Sprint 1: classe concreta com encapsulamento e validações.
-/// (Será transformada em classe abstrata na Sprint 4.)
+/// Sprint 1: encapsulamento e validações.
+/// Sprint 4: a classe virou abstrata, então não dá mais para fazer <c>new Veiculo(...)</c>;
+/// só se criam objetos das classes filhas (<see cref="Carro"/>, <see cref="Patinete"/>...).
 /// </summary>
-public class Veiculo
+public abstract class Veiculo
 {
     // Atributos privados (encapsulamento)
     private int _id;
