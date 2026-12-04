@@ -1,6 +1,6 @@
 # Diagrama de classes — Sprint 3
 
-> **Versão parcial (T10).** Mostra o que já está na `validacao`: herança (`Carro` e `Patinete`), manutenção (sobrecarga) e `Locacao`. O `CalcularAluguel` (T04–T05) e o `ValorTotal` da `Locacao` (T09) entram neste diagrama assim que forem mergeados.
+> Diagrama final da Sprint 3 (T10): herança (`Carro` e `Patinete`), sobrescrita do `CalcularAluguel`, sobrecarga da manutenção e a `Locacao` com `ValorTotal`.
 
 ```mermaid
 classDiagram
@@ -19,6 +19,9 @@ classDiagram
         +string MotivoManutencaoPadrao$
         +Veiculo(int id, string placa, string modelo, decimal valorBaseDiaria)
         +Veiculo(int id, string placa, string modelo)
+        +CalcularAluguel(int dias) decimal
+        #ValidarDias(int dias)$ void
+        #Arredondar(decimal valor)$ decimal
         +RealizarManutencao(string motivo) void
         +RealizarManutencao() void
         +ToString() string
@@ -28,10 +31,13 @@ classDiagram
         +int MinimoPortas$
         +int MaximoPortas$
         +int PortasPadrao$
+        +int DiasParaDescontoLongoPrazo$
+        +decimal DescontoLongoPrazo$
         -int _quantidadePortas
         +int QuantidadePortas
         +Carro(int id, string placa, string modelo, decimal valorBaseDiaria, int quantidadePortas)
         +Carro(int id, string placa, string modelo)
+        +CalcularAluguel(int dias) decimal
         +ToString() string
     }
 
@@ -40,6 +46,7 @@ classDiagram
         -int _autonomiaKm
         +int AutonomiaKm
         +Patinete(int id, string codigo, string modelo, decimal valorBaseDiaria, int autonomiaKm)
+        +CalcularAluguel(int dias) decimal
         +ToString() string
     }
 
@@ -55,6 +62,7 @@ classDiagram
         +DateOnly DataInicio
         +int Dias
         +DateOnly DataFim
+        +decimal ValorTotal
         +Locacao(int id, Motorista motorista, Veiculo veiculo, DateOnly dataInicio, int dias)
         +EstaAtivaEm(DateOnly data) bool
         +ToString() string
@@ -124,7 +132,7 @@ classDiagram
     Veiculo <|-- Carro : herança
     Veiculo <|-- Patinete : herança
     Locacao "0..*" --> "1" Motorista : motorista
-    Locacao "0..*" --> "1" Veiculo : veículo
+    Locacao "0..*" --> "1" Veiculo : veículo, usado no ValorTotal
     Frota "1" o-- "0..*" Veiculo : agrega
     Motorista "1" *-- "1" CNH : composição
     CNH --> CategoriaCNH : usa
@@ -136,6 +144,8 @@ classDiagram
 - `-` membro privado; `+` membro público; `~` membro `internal`; `$` membro estático.
 - **Herança (△)** `Veiculo` ◁— `Carro` e `Patinete`: as duas subclasses reaproveitam o construtor da base (`: base(...)`) e herdam também as manutenções.
 - **`sealed`** `Patinete`: nenhuma outra classe pode herdar dela. `Carro` **não** é `sealed`, porque o `CarroEletrico` (Sprint 4) vai herdar dela.
+- **Sobrescrita (`virtual`/`override`)** `Veiculo.CalcularAluguel(int dias)`: a base calcula `ValorBaseDiaria × dias × (1 + TaxaServico)`, arredondado em centavos. O `Carro` sobrescreve e aplica 10% de desconto a partir de 7 diárias. O `Patinete` sobrescreve e fica isento da taxa de serviço. `#` indica membro `protected` (`ValidarDias` e `Arredondar`, usados pelas subclasses).
+- **Polimorfismo** `Locacao.ValorTotal`: chama `CalcularAluguel` do veículo da locação, e cada tipo de veículo usa a sua própria regra.
 - **Sobrecarga** `Veiculo.RealizarManutencao`: duas assinaturas com o mesmo nome. A versão sem parâmetro chama a outra com o motivo `"Revisão geral"`.
 - **Associação (→)** `Locacao` → `Motorista` e `Locacao` → `Veiculo`: a locação liga os dois, mas não os cria nem os possui; ambos existem antes e depois dela.
 - **Composição (◆)** `Motorista` ◆— `CNH` e **agregação (◇)** `Frota` ◇— `Veiculo`: continuam como na Sprint 2.
@@ -148,20 +158,17 @@ classDiagram
 |--------|-------|-------|-----------------|
 | `Carro` | `QuantidadePortas` | entre 2 e 5 | `ArgumentOutOfRangeException` |
 | `Patinete` | `AutonomiaKm` | maior que zero | `ArgumentOutOfRangeException` |
+| `Veiculo`, `Carro` e `Patinete` | `CalcularAluguel(dias)` | maior que zero | `ArgumentOutOfRangeException` |
 | `Veiculo` | `RealizarManutencao(motivo)` | não nulo, não vazio e não só espaços | `ArgumentException` |
 | `Locacao` | `id` | maior que zero | `ArgumentOutOfRangeException` |
 | `Locacao` | `motorista` e `veiculo` | não nulos | `ArgumentNullException` |
 | `Locacao` | `dias` | maior que zero | `ArgumentOutOfRangeException` |
 | `Locacao` | `motorista` | CNH não vencida na data de início | `ArgumentException` |
 
-## Pendente (entra quando for mergeado)
-
-- `Veiculo.CalcularAluguel(int dias)` `virtual`, com `override` em `Carro` e `Patinete` (T04–T05, João).
-- `Locacao.ValorTotal`, usando o polimorfismo de `CalcularAluguel` (T09, João).
-
 ## Origem do conteúdo
 
 - `Veiculo`, `Frota`, `Motorista`, `CNH`, `CategoriaCNH` e `ConfiguradorSistema`: Sprints 1 e 2 (já na `main`).
 - `Carro` e `Patinete`: PR #24 (Gabriel).
-- `Locacao`: PR #25 (Gabriel).
+- `Locacao`: PR #25 (Gabriel); `ValorTotal`: PR #30.
+- `CalcularAluguel` (`Veiculo`, `Carro` e `Patinete`): PR #29.
 - `RealizarManutencao` e `HistoricoManutencoes`: PR #28 (Victor).
