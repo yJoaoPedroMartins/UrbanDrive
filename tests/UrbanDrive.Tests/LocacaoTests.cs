@@ -9,7 +9,7 @@ public class LocacaoTests
     private static Motorista CriarMotorista(DateOnly? validadeCnh = null) =>
         new(1, "Ana Souza", "12345678901", CategoriaCNH.B, validadeCnh ?? new DateOnly(2030, 6, 30));
 
-    private static Veiculo CriarVeiculo() => new(1, "ABC1D23", "Onix", 120m);
+    private static Veiculo CriarVeiculo() => new VeiculoDeTeste(1, "ABC1D23", "Onix", 120m);
 
     private static Locacao CriarLocacao(int id = 1, int dias = 3, Motorista? motorista = null, Veiculo? veiculo = null) =>
         new(id, motorista ?? CriarMotorista(), veiculo ?? CriarVeiculo(), Inicio, dias);
