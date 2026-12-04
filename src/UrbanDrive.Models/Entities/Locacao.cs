@@ -1,3 +1,5 @@
+using UrbanDrive.Models.Interfaces;
+
 namespace UrbanDrive.Models.Entities;
 
 /// <summary>
@@ -7,7 +9,7 @@ namespace UrbanDrive.Models.Entities;
 /// motorista nem o veículo (associação): os dois existem antes e depois dela.
 /// O <see cref="ValorTotal"/> usa o polimorfismo de <c>Veiculo.CalcularAluguel(dias)</c> (PB11).
 /// </summary>
-public class Locacao
+public class Locacao : IImprimivel
 {
     private readonly int _id;
     private readonly Motorista _motorista;
@@ -63,6 +65,16 @@ public class Locacao
 
     /// <summary>Indica se a locação está em curso na data informada (de <see cref="DataInicio"/> até o dia anterior a <see cref="DataFim"/>).</summary>
     public bool EstaAtivaEm(DateOnly data) => data >= _dataInicio && data < DataFim;
+
+    /// <summary>Relatório da locação (Sprint 4 - PB14): motorista, veículo, período e valor total.</summary>
+    public string GerarRelatorio() => string.Join(Environment.NewLine,
+        $"=== Relatório da locação #{Id} ===",
+        $"Motorista: {Motorista.Nome}",
+        $"Veículo: {Veiculo.Modelo} ({Veiculo.Placa})",
+        $"Início: {DataInicio:dd'/'MM'/'yyyy}",
+        $"Fim: {DataFim:dd'/'MM'/'yyyy}",
+        $"Diárias: {Dias}",
+        $"Valor total: {ValorTotal:C2}");
 
     public override string ToString() =>
         $"Locação #{Id} | {Motorista.Nome} | {Veiculo.Modelo} ({Veiculo.Placa}) | " +
