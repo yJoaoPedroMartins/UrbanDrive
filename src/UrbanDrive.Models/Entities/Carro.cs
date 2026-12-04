@@ -1,0 +1,47 @@
+namespace UrbanDrive.Models.Entities;
+
+/// <summary>
+/// Carro de passeio. Sprint 3: especialização de <see cref="Veiculo"/> por herança.
+/// Não é <c>sealed</c> porque <c>CarroEletrico</c> (Sprint 4) herda dela.
+/// </summary>
+public class Carro : Veiculo
+{
+    /// <summary>Menor quantidade de portas aceita.</summary>
+    public const int MinimoPortas = 2;
+
+    /// <summary>Maior quantidade de portas aceita.</summary>
+    public const int MaximoPortas = 5;
+
+    /// <summary>Quantidade de portas usada pelo construtor reduzido.</summary>
+    public const int PortasPadrao = 4;
+
+    private int _quantidadePortas;
+
+    /// <summary>Quantidade de portas, entre 2 e 5.</summary>
+    public int QuantidadePortas
+    {
+        get => _quantidadePortas;
+        set
+        {
+            if (value < MinimoPortas || value > MaximoPortas)
+                throw new ArgumentOutOfRangeException(nameof(QuantidadePortas), value,
+                    $"A quantidade de portas deve estar entre {MinimoPortas} e {MaximoPortas}.");
+            _quantidadePortas = value;
+        }
+    }
+
+    /// <summary>Construtor completo. Id, placa, modelo e diária são validados pela classe base.</summary>
+    public Carro(int id, string placa, string modelo, decimal valorBaseDiaria, int quantidadePortas)
+        : base(id, placa, modelo, valorBaseDiaria)
+    {
+        QuantidadePortas = quantidadePortas;
+    }
+
+    /// <summary>Construtor reduzido: diária padrão da classe base e 4 portas.</summary>
+    public Carro(int id, string placa, string modelo)
+        : this(id, placa, modelo, ValorDiariaPadrao, PortasPadrao)
+    {
+    }
+
+    public override string ToString() => $"{base.ToString()} | Carro de {QuantidadePortas} portas";
+}
