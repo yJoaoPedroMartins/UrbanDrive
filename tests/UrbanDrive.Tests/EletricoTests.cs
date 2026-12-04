@@ -35,7 +35,7 @@ public class EletricoTests
         var p = CriarPatinete();
 
         Assert.IsAssignableFrom<IEletrico>(p);
-        Assert.False(p is Carro);
+        Assert.False(typeof(Carro).IsAssignableFrom(p.GetType()));
     }
 
     [Fact]
