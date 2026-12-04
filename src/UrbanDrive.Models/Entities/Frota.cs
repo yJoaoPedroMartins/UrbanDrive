@@ -1,3 +1,5 @@
+using UrbanDrive.Models.Interfaces;
+
 namespace UrbanDrive.Models.Entities;
 
 /// <summary>
@@ -6,7 +8,7 @@ namespace UrbanDrive.Models.Entities;
 /// criados fora dela. Remover um veículo da frota NÃO destrói o veículo,
 /// e o mesmo veículo pode ser colocado em outra frota.
 /// </summary>
-public class Frota
+public class Frota : IImprimivel
 {
     private string _nome = string.Empty;
     private readonly List<Veiculo> _veiculos = new();
@@ -71,6 +73,31 @@ public class Frota
 
     /// <summary>Soma das diárias-base de todos os veículos da frota.</summary>
     public decimal ValorTotalDiarias() => _veiculos.Sum(v => v.ValorBaseDiaria);
+
+    /// <summary>
+    /// Relatório da frota (Sprint 4 - PB14): nome, quantidade, soma das diárias-base
+    /// e o relatório de cada veículo (cada um pelo seu <c>GerarRelatorio</c>).
+    /// </summary>
+    public string GerarRelatorio()
+    {
+        var linhas = new List<string>
+        {
+            $"=== Relatório da frota: {Nome} ===",
+            $"Veículos: {Quantidade}",
+            $"Soma das diárias-base: {ValorTotalDiarias():C2}"
+        };
+
+        if (_veiculos.Count == 0)
+            linhas.Add("Nenhum veículo na frota.");
+
+        foreach (var veiculo in _veiculos)
+        {
+            linhas.Add(string.Empty);
+            linhas.Add(veiculo.GerarRelatorio());
+        }
+
+        return string.Join(Environment.NewLine, linhas);
+    }
 
     public override string ToString() => $"Frota {Nome} ({Quantidade} veículo(s))";
 }
