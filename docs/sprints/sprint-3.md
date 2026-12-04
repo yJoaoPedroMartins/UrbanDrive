@@ -1,6 +1,6 @@
 # Planejamento da Sprint 3 — UrbanDrive
 
-> **Status: proposta.** A divisão de responsáveis (seção D) precisa ser aprovada pelo grupo no Pull Request deste documento antes de as tarefas começarem. Os responsáveis seguem as sugestões do quadro de pendências (`docs/pendencias.md`).
+> **Status: em andamento.** Planejamento aprovado no PR #13 (04/12/2026). Concluídas: PB10 (#24), PB12 (#28) e a estrutura da PB13 (#25). Em revisão: PB11 (#29) e `ValorTotal` (#30).
 
 ## A. Identificação
 

@@ -1,86 +1,56 @@
 # Pendências por integrante — UrbanDrive
 
-> Atualizado em **04/12/2026**. Cada integrante marca `[x]` no próprio item quando o PR correspondente for mergeado na `validacao`.
-> Responsáveis das sprints 3 e 4 são **sugestões**: só valem depois de aprovados no planejamento de cada sprint.
+> Atualizado em **04/12/2026**, depois do merge do #28. Cada integrante marca `[x]` no próprio item quando o PR correspondente for mergeado na `validacao`.
+> Os responsáveis seguem os planejamentos aprovados das sprints 3 (#13) e 4 (#14).
 
 ## Fluxo combinado
 
 `feature/*` (commits de quem fez o trabalho) → PR revisado por **outro** integrante → `validacao` (CI verde: build, testes e demonstração) → PR no fim da sprint → `main`.
 
-## Ações imediatas — fechar a Sprint 2
+**Nada vai direto para a `validacao`.** Em 04/12 um commit só de testes foi enviado direto para lá, sem o código correspondente. O build quebrou e o CI ficou vermelho até o merge do #28. Se o CI da `validacao` ficar vermelho, a prioridade do grupo é consertar antes de mergear qualquer outro PR.
+
+## Ações imediatas
 
 | Ação | Quem | PR | Situação |
 |------|------|----|----------|
-| Revisar e mergear a PB06 (Motorista–CNH) | João | [#11](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/11) | aguardando revisão (CI verde) |
-| T08 — Diagrama da Sprint 2 | Victor | [#17](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/17) | ajuste feito (025e5c8) e aprovado pelo Gabriel; falta o merge |
-| T09 — Demonstração com Motorista/CNH, Frota e Configurador | João | — | não iniciada |
-| Revisar o status da Sprint 2 | João | [#12](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/12) | aguardando revisão |
-| T10 — Evidências da Sprint 2 | Gabriel | — | depende do #11 e da T09 |
-| T12 — Resultado e retrospectiva (rascunho na branch `docs/resultado-sprint-2`) | Todos | — | faltam período, horas reais e retrospectiva |
-| Definir o período da Sprint 2 e informar as horas reais de cada tarefa | Todos | — | pendente |
-| PR `validacao` → `main` | Todos aprovam | [#19](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/19) | **segurar até as ações acima** |
+| Revisar o resultado da Sprint 2, informar as horas da PB08 | João | [#23](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/23) | aguardando |
+| Definir o período da Sprint 2 e preencher a retrospectiva | Todos | [#23](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/23) | aguardando |
+| PR `validacao` → `main` (fecha a Sprint 2) | Todos aprovam | [#19](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/19) | depois do #23 |
+| Revisar a PB11 (`CalcularAluguel`) e validar a regra de negócio | João | [#29](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/29) | aguardando revisão |
+| Revisar o `ValorTotal` da Locação (mergear **depois** do #29) | João ou Victor | [#30](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/30) | aguardando revisão |
+| Revisar a PB15 (`IEletrico`, `CarroEletrico`) | João ou Victor | [#26](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/26) | aguardando revisão; Gabriel ajusta o conflito com o #29 quando ele entrar |
+| Revisar o guia de instalação | João ou Victor | [#27](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/27) | aguardando revisão |
 
-## Outras revisões em aberto
+## Sprint 3
 
-| Ação | Quem | PR | Situação |
-|------|------|----|----------|
-| Mergear a análise técnica (já aprovada) | João | [#10](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/10) | aguardando merge |
-| Aprovar a divisão da Sprint 3 | João | [#13](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/13) | aprovado pelo Victor; falta o João |
-| Aprovar a divisão da Sprint 4 | João e Victor | [#14](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/14) | aguardando revisão |
-| Revisar o roteiro do pitch | João e Victor | [#15](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/15) | aguardando revisão |
+| Tarefa | Responsável | PR | Situação |
+|--------|-------------|----|----------|
+| T01–T03 — `Carro` e `Patinete` (PB10) | Gabriel | [#24](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/24) | concluída |
+| T04–T05 — `CalcularAluguel` e testes (PB11) | João (planejado); feito pelo Gabriel | [#29](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/29) | em revisão |
+| T06–T07 — `RealizarManutencao` e testes (PB12) | Victor | [#28](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/28) | concluída |
+| T08 — `Locacao` (PB13) | Gabriel | [#25](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/25) | concluída |
+| T09 — `ValorTotal` da `Locacao` (PB13) | João (planejado); feito pelo Gabriel | [#30](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/30) | em revisão |
+| T10 — Diagrama da Sprint 3 (PB09) | Victor | — | não iniciada |
+| T11 — Demonstração com carro, patinete, aluguel e manutenção | Victor | — | depende do #29 e do #30 |
+| T12 — Evidências da Sprint 3 | Gabriel | — | depende da T11 |
+| T13 — Revisão cruzada | Todos | — | contínua |
+| T14 — Resultado, retrospectiva e PR para a `main` | Todos | — | no fim da sprint |
 
-Já concluído: CI [#6](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/6), correções da Sprint 1 [#7](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/7), planejamento da Sprint 2 [#8](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/8), quadro de pendências [#9](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/9), Frota [#16](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/16) e ConfiguradorSistema [#18](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/18).
+## Sprint 4
 
-## Gabriel Henrique Duarte Ferraz
-
-**Já entregue:** CI (#6), correções da Sprint 1 (#7), planejamento da Sprint 2 (#8), este quadro (#9), revisão do #16. **Aguardando revisão:** análise técnica (#10, aprovada), PB06 (#11), status da Sprint 2 (#12), planejamento das sprints 3 e 4 (#13, #14), roteiro do pitch (#15). **Adiantado sem PR:** `feature/carro-patinete` (PB10) e `feature/locacao` (estrutura da PB13), aguardando o #13; `feature/carro-eletrico` (PB15) e `docs/instalacao`, aguardando o #14; `docs/resultado-sprint-2` (rascunho da seção G).
-
-Sprint 2 (aprovada no PR #8):
-- [ ] T01 — `CNH` (número, categoria, validade) com validações — PB06
-- [ ] T02 — `Motorista` criando e possuindo a própria `CNH` (composição) — PB06
-- [ ] T03 — Testes de `CNH` e `Motorista` — PB06 _(T01–T03 em revisão no PR #11)_
-- [ ] T10 — Salvar evidências da Sprint 2 (`dotnet test` e demonstração)
-- [ ] Acompanhamento da Sprint 2 (preencher seções G e H com o grupo) _(rascunho pronto)_
-- [x] Revisar PRs de João e Victor _(#16 aprovado; comentário no #17)_
-
-Sprints 3 e 4 (sugestão):
-- [ ] PB10 — `Carro` e `Patinete` (herança, `sealed`)
-- [ ] PB13 — `Locacao` (junto com o João)
-- [ ] PB15 — `IEletrico` / `Recarregar()` e `CarroEletrico`
-
-## João Pedro dos Santos Martins
-
-- [x] Revisar o PR #7 e o PR #8
-
-Sprint 2 (aprovada no PR #8):
-- [x] T06 — `ConfiguradorSistema` com membros estáticos — PB08 _(#18)_
-- [x] T07 — Testes de `ConfiguradorSistema` — PB08 _(#18)_
-- [ ] T09 — Atualizar a demonstração em console com os novos relacionamentos
-- [ ] Revisar PRs de Gabriel e Victor _(#16 aprovado; faltam #11, #12, #13, #14, #15, #17)_
-
-Sprints 3 e 4 (sugestão):
-- [ ] PB11 — `CalcularAluguel(int dias)` com sobrescrita
-- [ ] PB13 — `Locacao` (junto com o Gabriel)
-- [ ] PB16 — Menu de console: cadastrar e consultar veículos
-
-## Victor Bryan Ferreira Lopes
-
-- [x] Revisar o PR #6
-
-Sprint 2 (aprovada no PR #8):
-- [x] T04 — `Frota` com adicionar, remover e listar veículos (agregação) — PB07 _(#16)_
-- [x] T05 — Testes de `Frota` — PB07 _(#16)_
-- [ ] T08 — Diagrama de classes da Sprint 2 (`docs/diagramas/classes-sprint2.md`) — PB09 _(#17, ajustado e aprovado; falta o merge)_
-- [ ] Revisar PRs de Gabriel e João _(#13 aprovado; faltam #14, #15)_
-
-Sprints 3 e 4 (sugestão):
-- [ ] PB12 — Sobrecarga `RealizarManutencao()` / `RealizarManutencao(string)`
-- [ ] PB14 — `Veiculo` abstrata e interface `IImprimivel` / `GerarRelatorio()`
+| Tarefa | Responsável | PR | Situação |
+|--------|-------------|----|----------|
+| T01 — `Veiculo` abstrata e `VeiculoDeTeste` (PR único, entra primeiro e sozinho) | Victor | — | não iniciada |
+| T02–T03 — `IImprimivel` e testes (PB14) | Victor | — | não iniciada |
+| T04–T06 — `IEletrico`, `CarroEletrico` e testes (PB15) | Gabriel | [#26](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/26) | em revisão |
+| T07–T10 — `CadastroService`, menu, `--demo` e testes (PB16) | João | — | não iniciada |
+| T11 — Diagrama final | Victor | — | não iniciada |
+| T12 — Guia de instalação e README final | Gabriel | [#27](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/27) | rascunho em revisão; versão final depois do menu |
+| T13 — Evidências finais | Gabriel | — | no fim da sprint |
+| T14–T17 — Relatório final, revisões, ensaio do pitch e PR final | Todos | — | no fim da sprint |
+| Definir o período da Sprint 4 | Todos | — | pendente |
 
 ## Todos
 
 - [ ] Registrar as horas reais de cada tarefa durante a sprint (não depois)
 - [ ] Ao fim de cada sprint: preencher resultado e retrospectiva, atualizar o Product Backlog e abrir o PR `validacao` → `main`
-- [ ] Planejamento das sprints 3 e 4 (`docs/sprints/sprint-3.md` e `sprint-4.md`), confirmando os responsáveis acima _(propostas nos PRs #13 e #14)_
-- [ ] PB09 — Atualizar o diagrama de classes nas sprints 3 e 4
-- [ ] PB17 — Testes finais, documentação de instalação/execução e relatório final
