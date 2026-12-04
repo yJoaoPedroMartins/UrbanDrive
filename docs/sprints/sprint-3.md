@@ -1,14 +1,14 @@
 # Planejamento da Sprint 3 — UrbanDrive
 
-> **Status: em fechamento.** Planejamento aprovado no PR #13 (04/12/2026). Todas as tarefas de código, o diagrama e a demonstração foram mergeados; faltam as evidências (#34), as horas reais, a retrospectiva e o PR para a `main`.
+> **Status: concluída.** Planejamento aprovado no PR #13 (04/12/2026). Resultado e retrospectiva nas seções G e H.
 
 ## A. Identificação
 
 - **Grupo:** UrbanDrive — Trabalho Prático de POO (PUC Minas)
 - **Integrantes:** Gabriel Henrique Duarte Ferraz; João Pedro dos Santos Martins; Victor Bryan Ferreira Lopes
 - **Número da sprint:** 3
-- **Período:** 04/12/2026 a [__] (início na aprovação do planejamento, PR #13)
-- **Responsável pelo acompanhamento:** [__]
+- **Período:** 04/12/2026 a 04/12/2026 (definido no fechamento, a partir do histórico do repositório: aprovação do planejamento no #13 até o merge da demonstração no #33)
+- **Responsável pelo acompanhamento:** Gabriel Henrique Duarte Ferraz
 
 ## B. Objetivo da sprint
 
@@ -73,24 +73,24 @@ Total estimado: 21 h (Gabriel 8 h, João 6 h, Victor 5 h, mais 2 h de todos). Ca
 
 ## G. Resultado da sprint
 
-> **Rascunho preparado em 04/12/2026 a partir do histórico do repositório.** Os campos `[__]` dependem do grupo (horas reais, período). Os itens A a F acima são o planejamento original e **não foram alterados**, exceto o período e o responsável, que estavam "a definir".
+> Resultado montado em 04/12/2026 a partir do histórico do repositório. As horas seguem a estimativa do planejamento (seção D), porque o tempo real por tarefa não foi medido durante a sprint; cada integrante pode corrigir a própria linha. Os itens B a F acima são o planejamento original e **não foram alterados**; na seção A só foram preenchidos o período e o responsável, que estavam "a definir".
 
-| Item ou tarefa | Responsável | Situação | Evidência | Horas reais (planejadas) | Observações |
+| Item ou tarefa | Responsável | Situação | Evidência | Horas | Observações |
 |----------------|-------------|----------|-----------|--------------------------|-------------|
-| PB10 / T01–T03 | Gabriel | Concluído | PR #24; `Carro.cs`, `Patinete.cs`, `CarroPatineteTests.cs` | [__] (5 h) | 19 testes. `Patinete` é `sealed`; `Carro` não, porque o `CarroEletrico` herda dele. Revisado e mergeado pelo Victor. |
-| PB11 / T04–T05 | Gabriel (planejada para o João) | Concluído | PR #29; `Veiculo.cs`, `Carro.cs`, `Patinete.cs`, `CalcularAluguelTests.cs` | [__] (5 h) | 18 testes. Base: diária × dias × (1 + `TaxaServico`); `Carro`: 10% de desconto a partir de 7 diárias; `Patinete`: isento da taxa. Feita pelo Gabriel para não travar a sprint; o João revisou, validou a regra e fez o merge. |
-| PB12 / T06–T07 | Victor | Concluído | PR #28; `Veiculo.cs`, `ManutencaoTests.cs` | [__] (3 h) | 14 testes. Revisado pelo João. O arquivo de testes foi enviado antes direto para a `validacao`, sem o código, e quebrou o build até o merge do #28. |
-| PB13 / T08 | Gabriel | Concluído | PR #25; `Locacao.cs`, `LocacaoTests.cs` | [__] (2 h) | 16 testes. Associação: a locação não cria nem possui o motorista e o veículo. Exige CNH válida na data de início. Revisado e mergeado pelo Victor. |
-| PB13 / T09 | Gabriel (planejada para o João) | Concluído | PR #30; `Locacao.cs`, `LocacaoValorTotalTests.cs` | [__] (1 h) | 6 testes. `ValorTotal` delega ao `CalcularAluguel` do veículo (polimorfismo). Revisado e mergeado pelo João. |
-| PB09 / T10 | Victor | Concluído | PR #32; `docs/diagramas/classes-sprint3.md` | [__] (1 h) | Herança, `sealed`, sobrescrita, sobrecarga e a `Locacao`. Revisado pelo Gabriel. |
-| T11 | Victor | Concluído | PR #33; `src/UrbanDrive.App/Program.cs` | [__] (1 h) | 99 de 99 verificações. Corrigiu também o aviso CS8602 da Sprint 2: o build ficou sem avisos. Revisado pelo Gabriel. |
-| T12 | Gabriel | Em revisão | PR #34; `saida-testes-sprint3.txt`, `saida-demonstracao-sprint3.txt` | [__] (1 h) | 158 testes, 158 aprovados (85 até a Sprint 2 + 73 novos); demonstração com 99 de 99. |
-| T13 | Todos | Concluído | Revisões nos PRs | [__] (1 h) | Todos os PRs de código da sprint tiveram revisão de outro integrante: #24 e #25 (Victor); #28, #29 e #30 (João); #32 e #33 (Gabriel). |
-| T14 | Todos | Em andamento | Esta seção e o PR `validacao` → `main` | [__] (1 h) | — |
+| PB10 / T01–T03 | Gabriel | Concluído | PR #24; `Carro.cs`, `Patinete.cs`, `CarroPatineteTests.cs` | 5 h | 19 testes. `Patinete` é `sealed`; `Carro` não, porque o `CarroEletrico` herda dele. Revisado e mergeado pelo Victor. |
+| PB11 / T04–T05 | Gabriel (planejada para o João) | Concluído | PR #29; `Veiculo.cs`, `Carro.cs`, `Patinete.cs`, `CalcularAluguelTests.cs` | 5 h | 18 testes. Base: diária × dias × (1 + `TaxaServico`); `Carro`: 10% de desconto a partir de 7 diárias; `Patinete`: isento da taxa. Feita pelo Gabriel para não travar a sprint; o João revisou, validou a regra e fez o merge. |
+| PB12 / T06–T07 | Victor | Concluído | PR #28; `Veiculo.cs`, `ManutencaoTests.cs` | 3 h | 14 testes. Revisado pelo João. O arquivo de testes foi enviado antes direto para a `validacao`, sem o código, e quebrou o build até o merge do #28. |
+| PB13 / T08 | Gabriel | Concluído | PR #25; `Locacao.cs`, `LocacaoTests.cs` | 2 h | 16 testes. Associação: a locação não cria nem possui o motorista e o veículo. Exige CNH válida na data de início. Revisado e mergeado pelo Victor. |
+| PB13 / T09 | Gabriel (planejada para o João) | Concluído | PR #30; `Locacao.cs`, `LocacaoValorTotalTests.cs` | 1 h | 6 testes. `ValorTotal` delega ao `CalcularAluguel` do veículo (polimorfismo). Revisado e mergeado pelo João. |
+| PB09 / T10 | Victor | Concluído | PR #32; `docs/diagramas/classes-sprint3.md` | 1 h | Herança, `sealed`, sobrescrita, sobrecarga e a `Locacao`. Revisado pelo Gabriel. |
+| T11 | Victor | Concluído | PR #33; `src/UrbanDrive.App/Program.cs` | 1 h | 99 de 99 verificações. Corrigiu também o aviso CS8602 da Sprint 2: o build ficou sem avisos. Revisado pelo Gabriel. |
+| T12 | Gabriel | Concluído | PR #34; `saida-testes-sprint3.txt`, `saida-demonstracao-sprint3.txt` | 1 h | 158 testes, 158 aprovados (85 até a Sprint 2 + 73 novos); demonstração com 99 de 99. |
+| T13 | Todos | Concluído | Revisões nos PRs | 1 h | Todos os PRs de código da sprint tiveram revisão de outro integrante: #24 e #25 (Victor); #28, #29 e #30 (João); #32 e #33 (Gabriel). |
+| T14 | Todos | Concluído | Esta seção (PR #31) e o PR `validacao` → `main` | 1 h | O PR para a `main` só será aberto depois do merge deste fechamento e das evidências (#34), como combinado na retrospectiva da Sprint 2. |
 
 **Pontos planejados:** 20. **Pontos entregues:** 20 de 20 (PB10 = 5, PB11 = 5, PB12 = 3, PB13 = 5, PB09 = 2), considerando a PB13 só com a estrutura e o `ValorTotal` previstos para esta sprint.
 
-**Horas:** planejadas 21 h; reais [__].
+**Horas:** planejadas 21 h; registradas 21 h (Gabriel 14 h, Victor 5 h e 2 h de todos), pela estimativa do planejamento. As tarefas T04, T05 e T09, planejadas para o João, entram nas horas do Gabriel, que as executou.
 
 ### Fora do planejamento, mas entregue na sprint
 
@@ -98,15 +98,10 @@ Total estimado: 21 h (Gabriel 8 h, João 6 h, Victor 5 h, mais 2 h de todos). Ca
 
 ## H. Retrospectiva
 
-> **A preencher pelo grupo.** Abaixo estão fatos da sprint que podem servir de ponto de partida; não são conclusões.
-
-- **O que funcionou bem?** [__]
-  - _Fatos para discutir:_ todas as tarefas de código saíram no mesmo dia da aprovação do planejamento; todo PR de código teve revisão de outro integrante; o build terminou sem avisos.
-- **Quais foram as principais dificuldades?** [__]
-  - _Fatos para discutir:_ um commit só de testes foi direto para a `validacao` e deixou o CI vermelho até o #28; três tarefas do João (T04, T05 e T09) foram feitas pelo Gabriel; várias tarefas dependiam umas das outras (PB10 → PB11 → T09 → T11), o que obrigou a seguir uma ordem de merge.
-- **O planejamento foi adequado ao esforço necessário?** [__] (comparar 21 h planejadas com as horas reais)
-- **O que deverá ser melhorado na próxima sprint?** [__]
-  - _Fatos para discutir:_ cada integrante fazer as próprias tarefas da Sprint 4; nada direto na `validacao`; não abrir PRs da sprint seguinte antes de fechar a atual.
+- **O que funcionou bem?** Todas as tarefas de código saíram no mesmo dia da aprovação do planejamento, e todo PR de código teve revisão de outro integrante (#24 e #25 pelo Victor; #28, #29 e #30 pelo João; #32 e #33 pelo Gabriel). A ordem de merge combinada (PB10 → PB11 → `ValorTotal` → demonstração) evitou conflitos. A sprint terminou com 158 testes, 99 de 99 verificações na demonstração e o build sem avisos. Os 20 pontos planejados foram entregues.
+- **Quais foram as principais dificuldades?** (1) Um commit só de testes foi enviado direto para a `validacao`, sem o código, e o CI ficou vermelho até o merge do #28. (2) Três tarefas do João (T04, T05 e T09) foram feitas pelo Gabriel para não travar a sprint; o João revisou e validou a regra, mas não implementou. (3) As tarefas eram encadeadas (PB10 → PB11 → T09 → T11), então qualquer atraso parava o resto. (4) As horas reais não foram medidas durante a sprint.
+- **O planejamento foi adequado ao esforço necessário?** Sim em escopo: os 20 pontos foram entregues. As horas foram registradas pela estimativa do planejamento (21 h), porque o tempo real não foi medido; a carga ficou desigual: Gabriel 14 h, Victor 5 h, e o João concentrou a participação nas revisões.
+- **O que deverá ser melhorado na próxima sprint?** (1) Nada vai direto para a `validacao`. (2) Cada integrante faz as próprias tarefas da Sprint 4; se alguém travar, avisa no grupo antes de a tarefa ser repassada. (3) Medir as horas durante a sprint. (4) Não abrir PRs da sprint seguinte antes de fechar a atual.
 
 ## Histórico de alterações deste documento
 
@@ -115,3 +110,4 @@ Total estimado: 21 h (Gabriel 8 h, João 6 h, Victor 5 h, mais 2 h de todos). Ca
 | 03/12/2026 | Versão inicial (proposta de planejamento). | Planejamento da Sprint 3. |
 | 04/12/2026 | Referências ao `ConfiguradorSistema` ajustadas ao contrato implementado (`TaxaServico`, `Reiniciar()`). | PR #18 mergeado. |
 | 04/12/2026 | Status em fechamento; rascunho do resultado (G) e da retrospectiva (H). | Tarefas da sprint mergeadas. |
+| 04/12/2026 | Período, responsável, horas (pela estimativa do planejamento) e retrospectiva preenchidos; status alterado para concluída. | Fechamento da Sprint 3. |

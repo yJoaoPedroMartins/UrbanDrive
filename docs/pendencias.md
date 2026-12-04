@@ -14,10 +14,9 @@
 | Ação | Quem | PR | Situação |
 |------|------|----|----------|
 | Revisar as evidências da Sprint 3 (T12) | João ou Victor | [#34](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/34) | aguardando revisão |
-| Revisar este quadro e o rascunho do resultado da Sprint 3 | João ou Victor | [#31](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/31) | aguardando revisão |
-| Informar as horas reais de cada tarefa da Sprint 3 | Todos | #31 | pendente |
-| Definir a data de fim da Sprint 3 e o responsável pelo acompanhamento | Todos | #31 | pendente |
-| Preencher a retrospectiva da Sprint 3 | Todos | #31 | pendente |
+| Revisar este quadro e o resultado da Sprint 3 | João ou Victor | [#31](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/31) | aguardando revisão |
+| Conferir as horas da Sprint 3 (registradas pela estimativa do planejamento) | Todos | #31 | cada um corrige a própria linha, se precisar |
+| Ler e aprovar a retrospectiva da Sprint 3 | Todos | #31 | preenchida, falta o grupo confirmar |
 | PR `validacao` → `main` (fecha a Sprint 3) | Todos aprovam | — | depois dos itens acima |
 
 ## Sprint 3
@@ -33,7 +32,7 @@
 | T11 — Demonstração da Sprint 3 | Victor | [#33](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/33) | concluída |
 | T12 — Evidências da Sprint 3 | Gabriel | [#34](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/34) | em revisão |
 | T13 — Revisão cruzada | Todos | — | concluída |
-| T14 — Resultado, retrospectiva e PR para a `main` | Todos | [#31](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/31) | rascunho pronto |
+| T14 — Resultado, retrospectiva e PR para a `main` | Todos | [#31](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/31) | resultado pronto; PR para a `main` depois do #31 e do #34 |
 
 ## Sprint 4
 
