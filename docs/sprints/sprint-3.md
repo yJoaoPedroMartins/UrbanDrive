@@ -19,7 +19,7 @@ Criar a **hierarquia de veículos** do UrbanDrive: `Carro` e `Patinete` herdando
 | ID | Requisito ou item | Prioridade | Justificativa |
 |----|-------------------|-----------|---------------|
 | PB10 | Classes Carro e Patinete (herança, `sealed`) (RF02) | Alta | Base de PB11, PB12, PB14 e PB15; precisa ficar estável primeiro. |
-| PB11 | CalcularAluguel(int dias) com sobrescrita (RF05) | Alta | Regra de negócio central; usa as taxas do `ConfiguradorSistema` (PB08). |
+| PB11 | CalcularAluguel(int dias) com sobrescrita (RF05) | Alta | Regra de negócio central; usa a `TaxaServico` do `ConfiguradorSistema` (PB08, PR #18). |
 | PB12 | Sobrecarga RealizarManutencao() / RealizarManutencao(string) (RF06) | Média | Depende só da hierarquia (PB10). |
 | PB13 | Locação — estrutura inicial (Seção 3.1) | Média | Liga `Motorista` (PB06) a `Veiculo`; o valor total usa a PB11. Termina na Sprint 4 se faltar tempo. |
 | PB09 | Atualização do diagrama de classes | Média | O diagrama deve mostrar a herança, a sobrescrita e a sobrecarga. |
@@ -35,8 +35,8 @@ Unidade de estimativa: **horas**. Cada integrante escreve os testes do código q
 | T01 | Implementar `Carro : Veiculo` (quantidade de portas, validação 2–5) | PB10 | Gabriel Henrique Duarte Ferraz | 2 |
 | T02 | Implementar `sealed Patinete : Veiculo` (autonomia em km) | PB10 | Gabriel Henrique Duarte Ferraz | 1 |
 | T03 | Testes de `Carro` e `Patinete` (herança, `sealed`, validações) | PB10 | Gabriel Henrique Duarte Ferraz | 2 |
-| T04 | `CalcularAluguel(int dias)` `virtual` em `Veiculo` e `override` em `Carro` e `Patinete`, usando as taxas do `ConfiguradorSistema` | PB11 | João Pedro dos Santos Martins | 3 |
-| T05 | Testes de `CalcularAluguel` (por tipo, desconto de longo prazo, dias inválidos) | PB11 | João Pedro dos Santos Martins | 2 |
+| T04 | `CalcularAluguel(int dias)` `virtual` em `Veiculo` e `override` em `Carro` e `Patinete`, usando a `TaxaServico` do `ConfiguradorSistema` | PB11 | João Pedro dos Santos Martins | 3 |
+| T05 | Testes de `CalcularAluguel` (por tipo, com a `TaxaServico`, dias inválidos) | PB11 | João Pedro dos Santos Martins | 2 |
 | T06 | `RealizarManutencao()` e `RealizarManutencao(string motivo)` (sobrecarga) | PB12 | Victor Bryan Ferreira Lopes | 2 |
 | T07 | Testes da manutenção | PB12 | Victor Bryan Ferreira Lopes | 1 |
 | T08 | `Locacao`: Id, `Motorista`, `Veiculo`, data de início, dias e data de fim, com validações (motorista com CNH válida, dias > 0) | PB13 | Gabriel Henrique Duarte Ferraz | 2 |
@@ -60,7 +60,7 @@ Total estimado: 21 h (Gabriel 8 h, João 6 h, Victor 5 h, mais 2 h de todos). Ca
 | PB12 | Existem as duas assinaturas de `RealizarManutencao`; a versão sem parâmetro reaproveita a outra (ou vice-versa); motivo vazio lança exceção. |
 | PB13 | `Locacao` só é criada com motorista e veículo não nulos, dias > 0 e CNH válida na data de início; a data de fim é calculada; o valor total usa o polimorfismo de `CalcularAluguel`. |
 | PB09 | Diagrama em `docs/diagramas/` com a herança (`Veiculo` ← `Carro`, `Patinete`) e a `Locacao`. |
-| Geral | `dotnet build` sem erros, `dotnet test` sem falhas e CI verde em todo PR. Testes que alteram o `ConfiguradorSistema` restauram os valores padrão. |
+| Geral | `dotnet build` sem erros, `dotnet test` sem falhas e CI verde em todo PR. Testes que alteram o `ConfiguradorSistema` chamam `Reiniciar()`. |
 
 ## F. Entregáveis previstos
 
@@ -84,3 +84,4 @@ A preencher ao final da sprint.
 | Data | Alteração | Motivo |
 |------|-----------|--------|
 | 03/12/2026 | Versão inicial (proposta de planejamento). | Planejamento da Sprint 3. |
+| 04/12/2026 | Referências ao `ConfiguradorSistema` ajustadas ao contrato implementado (`TaxaServico`, `Reiniciar()`). | PR #18 mergeado. |
