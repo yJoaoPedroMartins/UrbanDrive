@@ -8,7 +8,7 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 int aprovados = 0, total = 0;
 
-Console.WriteLine("=== UrbanDrive — Sprint 2: demonstração ===\n");
+Console.WriteLine("=== UrbanDrive — Sprint 3: demonstração ===\n");
 
 // ---------------------------------------------------------------------------
 // Parte da Sprint 1 (mantida): criação e validação de Veiculo
@@ -48,7 +48,7 @@ var validadeMaria = new DateOnly(2030, 12, 31);
 var maria = new Motorista(1, "  Maria Souza  ", "12345678901", CategoriaCNH.B, validadeMaria);
 Console.WriteLine(maria);
 Verificar("Nome do motorista com espaços removidos", maria.Nome == "Maria Souza");
-Verificar("A CNH foi criada junto com o motorista", maria.Cnh is not null);
+Verificar("A CNH guarda a validade informada", maria.Cnh.Validade == validadeMaria);
 Verificar("A CNH guarda a categoria informada", maria.Cnh.Categoria == CategoriaCNH.B);
 Verificar("A CNH guarda o número informado", maria.Cnh.Numero == "12345678901");
 Verificar("CNH não tem construtor público (só o Motorista cria)", typeof(CNH).GetConstructors().Length == 0);
@@ -123,6 +123,97 @@ Verificar("Taxa anterior preservada após falha", ConfiguradorSistema.TaxaServic
 ConfiguradorSistema.Reiniciar();
 Verificar("Reiniciar volta a taxa ao padrão", ConfiguradorSistema.TaxaServico == ConfiguradorSistema.TaxaServicoPadrao);
 Verificar("Reiniciar zera o contador de veículos", ConfiguradorSistema.TotalVeiculosCriados == 0);
+
+// ---------------------------------------------------------------------------
+// Novo na Sprint 3 (PB10): herança (Carro e Patinete herdam de Veiculo)
+// ---------------------------------------------------------------------------
+Console.WriteLine("\n--- 7. Herança: Carro e Patinete ---");
+var carro = new Carro(10, "car1a01", "Fiat Argo", 100m, 4);
+var patinete = new Patinete(11, "PAT-001", "Xiaomi M365", 30m, 25);
+var carroSimples = new Carro(12, "CAR2B02", "Chevrolet Onix");
+Console.WriteLine(carro);
+Console.WriteLine(patinete);
+Verificar("Carro herda de Veiculo", typeof(Veiculo).IsAssignableFrom(typeof(Carro)));
+Verificar("Patinete herda de Veiculo", typeof(Veiculo).IsAssignableFrom(typeof(Patinete)));
+Verificar("Patinete é sealed (ninguém herda dele)", typeof(Patinete).IsSealed);
+Verificar("Carro não é sealed (o CarroEletrico herdará dele)", !typeof(Carro).IsSealed);
+Verificar("A placa do Carro usa a validação da classe base", carro.Placa == "CAR1A01");
+Verificar("Construtor reduzido do Carro: 4 portas e diária padrão", carroSimples.QuantidadePortas == 4 && carroSimples.ValorBaseDiaria == Veiculo.ValorDiariaPadrao);
+ExigirErro<ArgumentOutOfRangeException>("Carro com 1 porta", () => new Carro(13, "CAR3C03", "Fiat Uno", 100m, 1));
+ExigirErro<ArgumentOutOfRangeException>("Carro com 6 portas", () => new Carro(13, "CAR3C03", "Fiat Uno", 100m, 6));
+ExigirErro<ArgumentOutOfRangeException>("Patinete sem autonomia", () => new Patinete(14, "PAT-009", "Segway", 30m, 0));
+ExigirErro<ArgumentOutOfRangeException>("Carro com diária inválida (validação da base)", () => new Carro(13, "CAR3C03", "Fiat Uno", 0m, 4));
+
+// ---------------------------------------------------------------------------
+// Novo na Sprint 3 (PB11): sobrescrita de CalcularAluguel
+// ---------------------------------------------------------------------------
+Console.WriteLine("\n--- 8. Sobrescrita: CalcularAluguel ---");
+ConfiguradorSistema.Reiniciar();
+var veiculoComum = new Veiculo(15, "VEI1A01", "Volkswagen Gol", 100m);
+Verificar("Veiculo comum, 3 diárias: 100 × 3 × 1,10 = R$ 330,00", veiculoComum.CalcularAluguel(3) == 330m);
+Verificar("Carro, 3 diárias (abaixo de 7): sem desconto, R$ 330,00", carro.CalcularAluguel(3) == 330m);
+Verificar("Carro, 6 diárias: ainda sem desconto, R$ 660,00", carro.CalcularAluguel(6) == 660m);
+Verificar("Carro, 7 diárias: 10% de desconto, R$ 693,00", carro.CalcularAluguel(7) == 693m);
+Verificar("Patinete, 3 diárias: isento da taxa, R$ 90,00", patinete.CalcularAluguel(3) == 90m);
+
+Veiculo[] todos = { veiculoComum, carro, patinete };
+decimal soma = 0m;
+foreach (var item in todos)
+{
+    soma += item.CalcularAluguel(3);
+    Console.WriteLine($"  {item.Modelo}: {item.CalcularAluguel(3):C2} por 3 diárias");
+}
+Verificar("Polimorfismo: cada objeto usa a sua regra (330 + 330 + 90)", soma == 750m);
+
+ConfiguradorSistema.TaxaServico = 0.20m;
+Verificar("Com a taxa em 20%, o Carro de 3 diárias passa a R$ 360,00", carro.CalcularAluguel(3) == 360m);
+Verificar("O Patinete não muda com a taxa", patinete.CalcularAluguel(3) == 90m);
+ConfiguradorSistema.Reiniciar();
+
+ExigirErro<ArgumentOutOfRangeException>("Veiculo com 0 diárias", () => veiculoComum.CalcularAluguel(0));
+ExigirErro<ArgumentOutOfRangeException>("Carro com diárias negativas", () => carro.CalcularAluguel(-2));
+ExigirErro<ArgumentOutOfRangeException>("Patinete com 0 diárias", () => patinete.CalcularAluguel(0));
+
+// ---------------------------------------------------------------------------
+// Novo na Sprint 3 (PB12): sobrecarga de RealizarManutencao
+// ---------------------------------------------------------------------------
+Console.WriteLine("\n--- 9. Sobrecarga: RealizarManutencao ---");
+Verificar("Histórico de manutenção começa vazio", carro.HistoricoManutencoes.Count == 0);
+carro.RealizarManutencao();
+carro.RealizarManutencao("  Troca de óleo  ");
+Console.WriteLine($"Manutenções do carro: {string.Join(" | ", carro.HistoricoManutencoes)}");
+Verificar("Sem parâmetro registra o motivo padrão", carro.HistoricoManutencoes[0] == "Revisão geral");
+Verificar("Com motivo registra a descrição (sem espaços nas pontas)", carro.HistoricoManutencoes[1] == "Troca de óleo");
+ExigirErro<ArgumentException>("Manutenção com motivo em branco", () => patinete.RealizarManutencao("   "));
+Verificar("Manutenção inválida não entra no histórico", patinete.HistoricoManutencoes.Count == 0);
+patinete.RealizarManutencao("Troca da bateria");
+Verificar("O Patinete também herda a manutenção", patinete.HistoricoManutencoes.Count == 1);
+Verificar("Cada veículo tem o seu histórico", carro.HistoricoManutencoes.Count == 2);
+ExigirErro<NotSupportedException>("Alterar o histórico por fora (somente leitura)", () => ((ICollection<string>)carro.HistoricoManutencoes).Add("fraude"));
+
+// ---------------------------------------------------------------------------
+// Novo na Sprint 3 (PB13): Locacao liga Motorista a Veiculo
+// ---------------------------------------------------------------------------
+Console.WriteLine("\n--- 10. Locacao ---");
+var inicioLocacao = new DateOnly(2026, 12, 10);
+var locacaoCarro = new Locacao(1, maria, carro, inicioLocacao, 7);
+var locacaoPatinete = new Locacao(2, maria, patinete, inicioLocacao, 3);
+Console.WriteLine(locacaoCarro);
+Console.WriteLine(locacaoPatinete);
+Verificar("A locação guarda o motorista e o veículo", ReferenceEquals(locacaoCarro.Motorista, maria) && ReferenceEquals(locacaoCarro.Veiculo, carro));
+Verificar("Data de fim = início + diárias", locacaoCarro.DataFim == new DateOnly(2026, 12, 17));
+Verificar("A locação está ativa no primeiro dia", locacaoCarro.EstaAtivaEm(inicioLocacao));
+Verificar("A locação não está ativa no dia da devolução", !locacaoCarro.EstaAtivaEm(locacaoCarro.DataFim));
+Verificar("ValorTotal do Carro, 7 diárias (usa a sobrescrita): R$ 693,00", locacaoCarro.ValorTotal == 693m);
+Verificar("ValorTotal do Patinete, 3 diárias: R$ 90,00", locacaoPatinete.ValorTotal == 90m);
+Verificar("ValorTotal é igual ao CalcularAluguel do veículo", locacaoCarro.ValorTotal == carro.CalcularAluguel(7));
+Verificar("O veículo continua existindo fora da locação (associação)", carro.Placa == "CAR1A01");
+
+ExigirErro<ArgumentOutOfRangeException>("Locação com id zero", () => new Locacao(0, maria, carro, inicioLocacao, 3));
+ExigirErro<ArgumentNullException>("Locação sem motorista", () => new Locacao(3, null!, carro, inicioLocacao, 3));
+ExigirErro<ArgumentNullException>("Locação sem veículo", () => new Locacao(3, maria, null!, inicioLocacao, 3));
+ExigirErro<ArgumentOutOfRangeException>("Locação com 0 diárias", () => new Locacao(3, maria, carro, inicioLocacao, 0));
+ExigirErro<ArgumentException>("Locação com motorista de CNH vencida", () => new Locacao(3, joao, carro, inicioLocacao, 3));
 
 Console.WriteLine($"\n=== Resultado: {aprovados}/{total} verificações aprovadas ===");
 return aprovados == total ? 0 : 1;
