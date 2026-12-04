@@ -12,7 +12,7 @@
 | Ação | Quem | PR | Situação |
 |------|------|----|----------|
 | Revisar e mergear a PB06 (Motorista–CNH) | João | [#11](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/11) | aguardando revisão (CI verde) |
-| Detalhar o `ConfiguradorSistema` no diagrama | Victor | [#17](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/17) | ajuste pedido na revisão |
+| T08 — Diagrama da Sprint 2 | Victor | [#17](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/17) | ajuste feito (025e5c8) e aprovado pelo Gabriel; falta o merge |
 | T09 — Demonstração com Motorista/CNH, Frota e Configurador | João | — | não iniciada |
 | Revisar o status da Sprint 2 | João | [#12](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/12) | aguardando revisão |
 | T10 — Evidências da Sprint 2 | Gabriel | — | depende do #11 e da T09 |
@@ -70,7 +70,7 @@ Sprints 3 e 4 (sugestão):
 Sprint 2 (aprovada no PR #8):
 - [x] T04 — `Frota` com adicionar, remover e listar veículos (agregação) — PB07 _(#16)_
 - [x] T05 — Testes de `Frota` — PB07 _(#16)_
-- [ ] T08 — Diagrama de classes da Sprint 2 (`docs/diagramas/classes-sprint2.md`) — PB09 _(#17, ajuste pedido)_
+- [ ] T08 — Diagrama de classes da Sprint 2 (`docs/diagramas/classes-sprint2.md`) — PB09 _(#17, ajustado e aprovado; falta o merge)_
 - [ ] Revisar PRs de Gabriel e João _(#13 aprovado; faltam #14, #15)_
 
 Sprints 3 e 4 (sugestão):
