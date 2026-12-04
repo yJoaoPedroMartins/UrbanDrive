@@ -9,7 +9,7 @@ public class ManutencaoTests
     [Fact]
     public void Historico_ComecaVazio()
     {
-        var veiculo = new Veiculo(1, "ABC1D23", "Fiat Mobi");
+        var veiculo = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi");
 
         Assert.Empty(veiculo.HistoricoManutencoes);
     }
@@ -17,7 +17,7 @@ public class ManutencaoTests
     [Fact]
     public void Historico_EhSomenteLeitura()
     {
-        var veiculo = new Veiculo(1, "ABC1D23", "Fiat Mobi");
+        var veiculo = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi");
 
         Assert.Throws<NotSupportedException>(() =>
             ((ICollection<string>)veiculo.HistoricoManutencoes).Add("Troca de óleo"));
@@ -29,7 +29,7 @@ public class ManutencaoTests
     [Fact]
     public void RealizarManutencao_SemParametro_RegistraRevisaoGeral()
     {
-        var veiculo = new Veiculo(1, "ABC1D23", "Fiat Mobi");
+        var veiculo = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi");
 
         veiculo.RealizarManutencao();
 
@@ -43,7 +43,7 @@ public class ManutencaoTests
     [Fact]
     public void RealizarManutencao_ComMotivo_RegistraOMotivo()
     {
-        var veiculo = new Veiculo(1, "ABC1D23", "Fiat Mobi");
+        var veiculo = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi");
 
         veiculo.RealizarManutencao("Troca de óleo");
 
@@ -54,7 +54,7 @@ public class ManutencaoTests
     [Fact]
     public void RealizarManutencao_ComMotivo_RemoveEspacosDasPontas()
     {
-        var veiculo = new Veiculo(1, "ABC1D23", "Fiat Mobi");
+        var veiculo = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi");
 
         veiculo.RealizarManutencao("  Troca de pneus  ");
 
@@ -64,7 +64,7 @@ public class ManutencaoTests
     [Fact]
     public void RealizarManutencao_VariasVezes_MantemAOrdem()
     {
-        var veiculo = new Veiculo(1, "ABC1D23", "Fiat Mobi");
+        var veiculo = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi");
 
         veiculo.RealizarManutencao("Troca de óleo");
         veiculo.RealizarManutencao();
@@ -84,7 +84,7 @@ public class ManutencaoTests
     [InlineData("   ")]
     public void RealizarManutencao_ComMotivoInvalido_LancaArgumentException(string? motivo)
     {
-        var veiculo = new Veiculo(1, "ABC1D23", "Fiat Mobi");
+        var veiculo = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi");
 
         Assert.Throws<ArgumentException>(() => veiculo.RealizarManutencao(motivo!));
     }
@@ -92,7 +92,7 @@ public class ManutencaoTests
     [Fact]
     public void RealizarManutencao_ComMotivoInvalido_NaoRegistraNada()
     {
-        var veiculo = new Veiculo(1, "ABC1D23", "Fiat Mobi");
+        var veiculo = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi");
 
         Assert.Throws<ArgumentException>(() => veiculo.RealizarManutencao(""));
 
@@ -104,8 +104,8 @@ public class ManutencaoTests
     [Fact]
     public void Historico_EhIndependenteEntreVeiculos()
     {
-        var veiculo1 = new Veiculo(1, "ABC1D23", "Fiat Mobi");
-        var veiculo2 = new Veiculo(2, "QWE4R56", "Chevrolet Onix");
+        var veiculo1 = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi");
+        var veiculo2 = new VeiculoDeTeste(2, "QWE4R56", "Chevrolet Onix");
 
         veiculo1.RealizarManutencao("Troca de óleo");
 
