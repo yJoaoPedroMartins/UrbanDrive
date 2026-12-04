@@ -1,13 +1,13 @@
 # Planejamento da Sprint 2 — UrbanDrive
 
-> **Status: em andamento.** Planejamento aprovado no PR #8 (03/12/2026). As tarefas T01–T03 estão em revisão no PR #11.
+> **Status: concluída.** Planejamento aprovado no PR #8 (03/12/2026). Resultado e retrospectiva nas seções G e H.
 
 ## A. Identificação
 
 - **Grupo:** UrbanDrive — Trabalho Prático de POO (PUC Minas)
 - **Integrantes:** Gabriel Henrique Duarte Ferraz; João Pedro dos Santos Martins; Victor Bryan Ferreira Lopes
 - **Número da sprint:** 2
-- **Período:** a definir pelo grupo
+- **Período:** 01/12/2026 a 04/12/2026 (definido no fechamento, a partir do histórico do repositório)
 - **Responsável pelo acompanhamento:** Gabriel Henrique Duarte Ferraz
 
 ## B. Objetivo da sprint
@@ -67,11 +67,35 @@ Total estimado: 17 h. Cada integrante registra as **horas reais** de cada tarefa
 
 ## G. Resultado da sprint
 
-A preencher ao final da sprint, sem alterar as seções A a F.
+> Resultado montado em 04/12/2026 a partir do histórico do repositório e das horas informadas por cada integrante. Os itens B a F acima são o planejamento original e **não foram alterados**.
+
+| Item ou tarefa | Responsável | Situação | Evidência | Horas reais | Observações |
+|----------------|-------------|----------|-----------|-------------|-------------|
+| PB06 / T01–T03 | Gabriel | Concluído | PR #11; `CNH.cs`, `Motorista.cs`, `CategoriaCNH.cs`, `MotoristaCnhTests.cs` | 6 h | 25 testes. A `CNH` tem construtor `internal` e só é criada pelo `Motorista` (composição). Implementada antes da aprovação do planejamento, numa branch sem PR, e enviada para revisão logo depois da aprovação. Aprovada pelo Victor e mergeada em 04/12. |
+| PB07 / T04–T05 | Victor | Concluído | PR #16; `Frota.cs`, `FrotaTests.cs` | 3 h | 22 testes. Revisado por Gabriel e João e mergeado em 03/12. Sugestão da revisão ainda aberta: um teste para a lista somente leitura. |
+| PB08 / T06–T07 | João | Concluído | PR #18; `Configuracao/ConfiguradorSistema.cs`, `ConfiguradorSistemaTests.cs`, `AssemblyInfo.cs` | 4 h (T06 = 3 h, T07 = 1 h) | 11 testes. Contrato final: `TaxaServico` (0 a 1), `TotalVeiculosCriados`, `RegistrarVeiculo()` e `Reiniciar()`. O construtor de `Veiculo` passou a registrar cada veículo criado. O paralelismo dos testes foi desligado para evitar interferência entre testes que usam membros estáticos. Mergeado em 03/12 **sem revisão** de outro integrante. |
+| PB09 / T08 | Victor | Concluído | PR #17; `docs/diagramas/classes-sprint2.md` | 1 h | Diagrama em Mermaid com composição (◆) e agregação (◇). Ajuste pedido na revisão (detalhar o `ConfiguradorSistema`) feito em 04/12, aprovado pelo Gabriel e mergeado pelo João em 04/12. |
+| T09 | Victor (planejada para o João) | Concluído | PR #21; `src/UrbanDrive.App/Program.cs` | 1 h | Demonstração cobre Motorista–CNH, Frota–Veiculo e ConfiguradorSistema, além da Sprint 1: 57 de 57 verificações aprovadas. Revisada pelo Gabriel e pelo João (que aprovou e fez o merge em 04/12). Ficou um aviso de compilação (CS8602, linha 52 do `Program.cs`) apontado na revisão. |
+| T10 | Gabriel | Concluído | PR #22; `docs/evidencias/saida-testes-sprint2.txt`, `saida-demonstracao-sprint2.txt` | 1 h | Geradas da `validacao` após o merge do #21 e mergeadas pelo Victor (#22): `dotnet test` com 85 testes, 85 aprovados (27 da Sprint 1 + 22 + 11 + 25); demonstração com 57 de 57 verificações aprovadas. |
+| T11 | Todos | Concluído, com uma exceção | Revisões nos PRs | 1 h | Com CI (PR #6) desde 03/12, todos os PRs da sprint rodaram build, testes e demonstração. Revisões cruzadas: #7, #8, #9 e #10 (João); #6, #11, #12, #13, #14, #15 e #20 (Victor); #16 (Gabriel e João); #17 (Gabriel); #21 (Gabriel e João); #22 (Victor). O #18 entrou sem revisão. |
+| T12 | Todos | Concluído | Esta seção (PR #23) e o PR `validacao` → `main` (#19) | 1 h | O PR #19 foi aberto em 03/12, antes de as tarefas acima terminarem, e ficou segurado até o fechamento. Quando ele for mergeado, a `validacao` já terá itens da Sprint 3 (PB10 #24, PB13 #25 e PB12 #28), que também vão para a `main`, com CI verde. |
+
+**Pontos planejados:** 13. **Pontos entregues:** 13 de 13 (PB06 = 5, PB07 = 3, PB08 = 3 e PB09 = 2).
+
+**Horas:** planejadas 17 h; reais 18 h (Gabriel 7 h, João 4 h, Victor 5 h e 2 h de todos).
+
+### Fora do planejamento, mas entregue na sprint
+
+- CI no GitHub Actions (PR #6): build, testes e demonstração em todo push e PR.
+- Quadro de pendências por integrante (PR #9) e análise técnica das sprints 2 a 4 (PR #10).
+- Propostas de planejamento das sprints 3 e 4 (PRs #13 e #14) e roteiro do pitch (PR #15).
 
 ## H. Retrospectiva
 
-A preencher ao final da sprint.
+- **O que funcionou bem?** O CI (PR #6) passou a compilar, testar e rodar a demonstração em todo PR, e só por isso a sprint terminou com 85 testes e 57 de 57 verificações sem regressão. A divisão por PR com revisão cruzada funcionou: os três integrantes têm commits próprios e quase todos os PRs foram revisados por outra pessoa. Os 13 pontos planejados foram entregues.
+- **Quais foram as principais dificuldades?** (1) Um integrante não consegue usar o Git no computador e trabalhou pelo editor do GitHub, o que gerou commits com mensagem fora do padrão. (2) O contrato do `ConfiguradorSistema` mudou em relação à sugestão da análise técnica (`TaxaServico` no lugar de taxas de seguro), e os documentos das sprints seguintes tiveram que ser ajustados. (3) O período da sprint não foi definido no planejamento. (4) A T09 trocou de responsável sem combinar antes: estava com o João e foi feita pelo Victor.
+- **O planejamento foi adequado ao esforço necessário?** Sim. Foram 18 h reais contra 17 h planejadas. A única diferença foi a PB08: 4 h reais contra 3 h planejadas. As demais tarefas ficaram exatamente no estimado.
+- **O que deverá ser melhorado na próxima sprint?** (1) Nenhum PR entra sem a revisão de outro integrante (o #18 entrou sem) e nada vai direto para a `validacao`. (2) O PR para a `main` só é aberto depois de todas as tarefas da sprint. (3) O período é definido no planejamento. (4) Troca de responsável é combinada antes, no PR ou no grupo. (5) As horas são registradas durante a sprint, não no fechamento.
 
 ## Histórico de alterações deste documento
 
@@ -79,3 +103,7 @@ A preencher ao final da sprint.
 |------|-----------|--------|
 | 01/12/2026 | Versão inicial (proposta de planejamento). | Planejamento da Sprint 2. |
 | 03/12/2026 | Status alterado de proposta para em andamento. | Divisão aprovada no PR #8. |
+| 04/12/2026 | Rascunho do resultado (G) e da retrospectiva (H). | Preparação do fechamento da sprint. |
+| 04/12/2026 | Resultado atualizado com o merge do #17 e do #21 e com as evidências (PR #22). | Tarefas concluídas. |
+| 04/12/2026 | Horas reais de PB08 / T06–T07 (João Pedro) registradas: T06 = 3 h, T07 = 1 h. | Fechamento das horas do João. |
+| 04/12/2026 | Período, horas de T11 e T12, total de horas e retrospectiva preenchidos; status alterado para concluída. | Fechamento da Sprint 2. |
