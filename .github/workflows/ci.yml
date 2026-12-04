@@ -32,4 +32,4 @@ jobs:
         run: dotnet test UrbanDrive.sln --no-build --configuration Release --verbosity normal
 
       - name: Executar demonstração em console
-        run: dotnet run --project src/UrbanDrive.App --no-build --configuration Release
+        run: dotnet run --project src/UrbanDrive.App --no-build --configuration Release -- --demo
