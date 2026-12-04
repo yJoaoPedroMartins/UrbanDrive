@@ -1,6 +1,6 @@
 # Planejamento da Sprint 2 — UrbanDrive
 
-> **Status: proposta.** A divisão de responsáveis (seção D) precisa ser aprovada pelo grupo no Pull Request deste documento antes de as tarefas começarem.
+> **Status: em andamento.** Planejamento aprovado no PR #8 (03/12/2026). As tarefas T01–T03 estão em revisão no PR #11.
 
 ## A. Identificação
 
@@ -29,7 +29,7 @@ Total planejado: 13 pontos (PB06 = 5, PB07 = 3, PB08 = 3, PB09 = 2).
 
 Unidade de estimativa: **horas**. Cada integrante escreve os testes do código que implementou.
 
-| ID | Tarefa | Item relacionado | Responsável (proposta) | Estimativa (h) |
+| ID | Tarefa | Item relacionado | Responsável | Estimativa (h) |
 |----|--------|------------------|------------------------|----------------|
 | T01 | Implementar `CNH` (número, categoria, validade) com validações | PB06 | Gabriel Henrique Duarte Ferraz | 2 |
 | T02 | Implementar `Motorista` criando e possuindo a própria `CNH` (composição) | PB06 | Gabriel Henrique Duarte Ferraz | 2 |
@@ -78,3 +78,4 @@ A preencher ao final da sprint.
 | Data | Alteração | Motivo |
 |------|-----------|--------|
 | 01/12/2026 | Versão inicial (proposta de planejamento). | Planejamento da Sprint 2. |
+| 03/12/2026 | Status alterado de proposta para em andamento. | Divisão aprovada no PR #8. |
