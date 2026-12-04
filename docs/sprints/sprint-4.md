@@ -31,7 +31,7 @@ Total planejado: 22 pontos (PB14 = 5, PB15 = 5, PB16 = 5, PB17 = 5, PB09 = 2; PB
 
 Unidade de estimativa: **horas**. Cada integrante escreve os testes do código que implementou.
 
-**Ordem de merge obrigatória:** T01 (troca para `VeiculoDeTeste`) entra **sozinha e primeiro**, porque transforma `Veiculo` em `abstract` e mexe em todos os testes. Os demais PRs fazem `git pull` da `validacao` depois dela.
+**Ordem de merge obrigatória:** T01 (troca para `VeiculoDeTeste`) entra **sozinha e primeiro**, porque transforma `Veiculo` em `abstract` e mexe em todos os testes. Os demais PRs fazem `git pull` da `validacao` depois dela. A T02 depende da `Locacao` (PB13, Sprint 3) estar na `validacao`, porque `Locacao` também implementa `IImprimivel`.
 
 | ID | Tarefa | Item relacionado | Responsável (proposta) | Estimativa (h) |
 |----|--------|------------------|------------------------|----------------|
@@ -91,3 +91,4 @@ A preencher ao final da sprint.
 | Data | Alteração | Motivo |
 |------|-----------|--------|
 | 03/12/2026 | Versão inicial (proposta de planejamento). | Planejamento da Sprint 4. |
+| 04/12/2026 | Registrada a dependência da T02 com a `Locacao`. | Revisão do PR #14. |
