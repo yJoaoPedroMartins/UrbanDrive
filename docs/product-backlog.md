@@ -10,9 +10,9 @@
 | PB03 | Encapsulamento: atributos privados e propriedades públicas; construtores | RF01 | Alta | PB02 | 2 | 1 | Concluído |
 | PB04 | Validação de dados (placa nula/vazia e demais campos) | RF01 | Alta | PB03 | 3 | 1 | Concluído |
 | PB05 | Testes iniciais de instanciação e validação + demonstração em console | RF01 / RF10 (parcial) | Alta | PB04 | 3 | 1 | Concluído |
-| PB06 | Composição Motorista–CNH (**RF03**) | RF03 | Alta | PB02 | 5 | 2 | Em andamento |
-| PB07 | Agregação Frota–Veiculo (**RF04**) | RF04 | Alta | PB02 | 3 | 2 | Em andamento |
-| PB08 | ConfiguradorSistema com membros estáticos (**RF07**) | RF07 | Média | PB02 | 3 | 2 | Em andamento |
+| PB06 | Composição Motorista–CNH (**RF03**) | RF03 | Alta | PB02 | 5 | 2 | Concluído |
+| PB07 | Agregação Frota–Veiculo (**RF04**) | RF04 | Alta | PB02 | 3 | 2 | Concluído |
+| PB08 | ConfiguradorSistema com membros estáticos (**RF07**) | RF07 | Média | PB02 | 3 | 2 | Concluído |
 | PB09 | Diagrama de classes (inicial e atualizações) | Sprints 1–4 | Média | PB02 | 2 | 1–4 | Em andamento |
 | PB10 | Classes Carro e Patinete (herança, `sealed`) (**RF02**) | RF02 | Alta | PB02 | 5 | 3 | Concluído |
 | PB11 | CalcularAluguel(int dias) com sobrescrita (**RF05**) | RF05 | Alta | PB10, PB08 | 5 | 3 | Em andamento |

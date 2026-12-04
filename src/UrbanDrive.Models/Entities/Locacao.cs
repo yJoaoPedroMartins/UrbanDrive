@@ -5,8 +5,7 @@ namespace UrbanDrive.Models.Entities;
 /// Sprint 3 (PB13, estrutura inicial): liga um <see cref="Motorista"/> a um
 /// <see cref="Veiculo"/> por um período. A locação não cria nem possui o
 /// motorista nem o veículo (associação): os dois existem antes e depois dela.
-/// O valor total, calculado com <c>Veiculo.CalcularAluguel(dias)</c>, entra
-/// depois da PB11.
+/// O <see cref="ValorTotal"/> usa o polimorfismo de <c>Veiculo.CalcularAluguel(dias)</c> (PB11).
 /// </summary>
 public class Locacao
 {
@@ -35,6 +34,12 @@ public class Locacao
     public DateOnly DataFim => _dataInicio.AddDays(_dias);
 
     /// <summary>
+    /// Valor total da locação. Delega ao veículo (<c>CalcularAluguel</c> é virtual), então
+    /// carro, patinete e veículo comum usam cada um a sua regra, com a taxa de serviço atual.
+    /// </summary>
+    public decimal ValorTotal => _veiculo.CalcularAluguel(_dias);
+
+    /// <summary>
     /// Cria a locação. Exige motorista e veículo, pelo menos uma diária e
     /// motorista com CNH válida na data de início.
     /// </summary>
@@ -61,5 +66,5 @@ public class Locacao
 
     public override string ToString() =>
         $"Locação #{Id} | {Motorista.Nome} | {Veiculo.Modelo} ({Veiculo.Placa}) | " +
-        $"{DataInicio:dd'/'MM'/'yyyy} a {DataFim:dd'/'MM'/'yyyy} ({Dias} {(Dias == 1 ? "diária" : "diárias")})";
+        $"{DataInicio:dd'/'MM'/'yyyy} a {DataFim:dd'/'MM'/'yyyy} ({Dias} {(Dias == 1 ? "diária" : "diárias")}) | Total: {ValorTotal:C2}";
 }

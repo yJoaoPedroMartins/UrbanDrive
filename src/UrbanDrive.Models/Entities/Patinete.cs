@@ -29,5 +29,15 @@ public sealed class Patinete : Veiculo
         AutonomiaKm = autonomiaKm;
     }
 
+    /// <summary>
+    /// Sobrescrita (PB11): patinete é micromobilidade e fica isento da taxa de serviço,
+    /// então o valor é só <c>ValorBaseDiaria × dias</c>.
+    /// </summary>
+    public override decimal CalcularAluguel(int dias)
+    {
+        ValidarDias(dias);
+        return Arredondar(ValorBaseDiaria * dias);
+    }
+
     public override string ToString() => $"{base.ToString()} | Patinete, autonomia de {AutonomiaKm} km";
 }
