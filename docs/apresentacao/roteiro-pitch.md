@@ -3,6 +3,7 @@
 > Modelo de apresentação imaginando o projeto **concluído** (sprints 1 a 4 entregues).
 > Duração-alvo: **7 minutos**, 12 slides, com as falas divididas entre os três integrantes.
 > Itens entre colchetes, como `[__]`, são números que só existirão no fim do projeto. Preencha com os valores reais, **nunca com estimativas**.
+> **Estado em 04/12/2026:** as sprints 1 a 3 estão concluídas e na `main`; a Sprint 4 está em andamento (PB14 em revisão no PR #36). O que depende da Sprint 4 (interfaces, `CarroEletrico`, menu) continua descrito como previsto.
 
 ## Identidade visual sugerida
 
@@ -134,6 +135,7 @@ foreach (Veiculo v in frota.Veiculos)
   - Fiat Mobi: R$ [__]
   - BYD Dolphin (elétrico, desconto verde): R$ [__]
   - Patinete X1: R$ [__]
+- **Valores já confirmados na demonstração da Sprint 3** (use como conferência da saída final): `Carro` com diária de R$ 100,00 e 7 diárias = **R$ 693,00** (taxa de 10% e depois 10% de desconto de longo prazo); `Patinete` com 3 diárias = **R$ 90,00** (isento da taxa de serviço).
 
 **Gabriel (~30 s):** "Este é o coração do projeto. O laço não tem nenhum *if* de tipo. Se amanhã entrar uma moto, criamos a classe `Moto`, sobrescrevemos `CalcularAluguel` e este código não muda."
 
@@ -141,7 +143,7 @@ foreach (Veiculo v in frota.Veiculos)
 
 - **Título:** Cada regra de negócio tem um teste
 - **Três números:**
-  - **[__]** testes automatizados (xUnit)
+  - **[__]** testes automatizados (xUnit) (eram 158 ao fim da Sprint 3; a contagem final sai depois da Sprint 4)
   - **100%** dos PRs com CI verde antes do merge (confirmar no GitHub antes de apresentar)
   - **[__]** de **[__]** Pull Requests revisados por outro integrante (contagem real no fim; o PR #18 entrou sem revisão)
 - **Faixa do CI:** push → build → testes → demonstração ✓
@@ -163,7 +165,7 @@ foreach (Veiculo v in frota.Veiculos)
 ## Slide 10 — O que aprendemos (fundo âmbar, slide de destaque)
 
 - **Título:** O processo também precisou de refatoração
-- **Texto:** Na Sprint 1, entregamos tudo de uma vez, sem branches nem revisão. A partir daí, adotamos PRs revisados, CI e registro de horas, e as entregas seguintes ficaram rastreáveis.
+- **Texto:** Na Sprint 1, entregamos tudo de uma vez, sem branches nem revisão. A partir daí, adotamos PRs revisados, CI e planejamento por sprint, e as entregas seguintes ficaram rastreáveis. Na Sprint 3 veio mais uma regra: nada vai direto para a `validacao`; tudo passa por PR.
 
 **João (~30 s):** "Falar disso com honestidade mostra maturidade. A primeira sprint ensinou que código bom sem processo não se sustenta, e corrigimos isso nas seguintes."
 
@@ -171,9 +173,9 @@ foreach (Veiculo v in frota.Veiculos)
 
 > Preencher com o que **cada um realmente entregou**: o `git log` e os PRs são a fonte. Abaixo está a divisão planejada.
 
-- **Gabriel Henrique Duarte Ferraz:** CI e fluxo de validação; `Motorista`–`CNH`; `Carro`/`Patinete`; `CarroEletrico` e `IEletrico`; `Locacao` (com João).
-- **João Pedro dos Santos Martins:** estrutura da solução; `Veiculo`; `ConfiguradorSistema`; `CalcularAluguel`; menu de console; `Locacao` (com Gabriel).
-- **Victor Bryan Ferreira Lopes:** testes da Sprint 1; `Frota`; `RealizarManutencao`; `Veiculo` abstrata e `IImprimivel`; diagramas.
+- **Gabriel Henrique Duarte Ferraz:** CI e fluxo de validação; `Motorista`–`CNH`; `Carro`/`Patinete`; `CalcularAluguel`; `Locacao` e `ValorTotal`; evidências das sprints. *Previsto na Sprint 4:* `CarroEletrico` e `IEletrico`; guia de instalação.
+- **João Pedro dos Santos Martins:** estrutura da solução; `Veiculo`; demonstração da Sprint 1; `ConfiguradorSistema`; product backlog. *Previsto na Sprint 4:* menu de console.
+- **Victor Bryan Ferreira Lopes:** testes da Sprint 1; `Frota`; `RealizarManutencao`; diagramas das sprints 1 a 3; demonstrações das sprints 2 e 3. *Previsto na Sprint 4:* `Veiculo` abstrata e `IImprimivel`.
 
 **Cada um (~10 s):** uma frase sobre a parte que mais gostou de construir.
 
@@ -197,7 +199,7 @@ foreach (Veiculo v in frota.Veiculos)
 | Por que `Veiculo` só virou abstrata na Sprint 4? | Victor | O enunciado pedia instanciar `Veiculo` na Sprint 1 (decisão D2); os testes migraram para uma subclasse de teste. |
 | Qual a diferença entre composição e agregação no código de vocês? | Gabriel | A `CNH` só é criada dentro do `Motorista` (construtor `internal`); a `Frota` recebe veículos que já existem e podem sair dela. |
 | Por que `Carro` não é `sealed`? | Gabriel | `CarroEletrico` herda de `Carro`; o `sealed` está nas folhas da hierarquia. |
-| Como vocês testam membros estáticos? | João | Testes na mesma coleção do xUnit, com `RestaurarPadroes()` antes de cada teste. |
+| Como vocês testam membros estáticos? | João | O paralelismo do xUnit fica desligado na assembly inteira (`DisableTestParallelization`) e cada teste começa e termina com `ConfiguradorSistema.Reiniciar()`. |
 | Por que `decimal` e não `double`? | João | Dinheiro exige precisão decimal exata. |
 | Como garantem que cada um fez a sua parte? | Todos | Commits individuais, PRs com revisão cruzada e o histórico no GitHub. |
 
