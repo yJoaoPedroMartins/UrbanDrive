@@ -14,8 +14,8 @@ Console.WriteLine("=== UrbanDrive — Sprint 3: demonstração ===\n");
 // Parte da Sprint 1 (mantida): criação e validação de Veiculo
 // ---------------------------------------------------------------------------
 Console.WriteLine("--- 1. Criação de objetos válidos (Veiculo) ---");
-var v1 = new Veiculo(1, "abc1d23", "Fiat Mobi", 120.50m);
-var v2 = new Veiculo(2, "  qwe4r56 ", "  Chevrolet Onix  ");
+var v1 = new VeiculoDeDemonstracao(1, "abc1d23", "Fiat Mobi", 120.50m);
+var v2 = new VeiculoDeDemonstracao(2, "  qwe4r56 ", "  Chevrolet Onix  ");
 Console.WriteLine(v1);
 Console.WriteLine(v2);
 Verificar("Placa normalizada (trim + maiúsculas)", v2.Placa == "QWE4R56");
@@ -23,14 +23,14 @@ Verificar("Modelo com espaços removidos", v2.Modelo == "Chevrolet Onix");
 Verificar("Construtor reduzido aplica diária padrão", v2.ValorBaseDiaria == Veiculo.ValorDiariaPadrao);
 
 Console.WriteLine("\n--- 2. Validações no construtor (Veiculo) ---");
-ExigirErro<ArgumentException>("Placa nula", () => new Veiculo(3, null!, "Gol", 90m));
-ExigirErro<ArgumentException>("Placa vazia", () => new Veiculo(3, "", "Gol", 90m));
-ExigirErro<ArgumentException>("Placa só com espaços", () => new Veiculo(3, "   ", "Gol", 90m));
-ExigirErro<ArgumentException>("Modelo vazio", () => new Veiculo(3, "AAA1A11", "", 90m));
-ExigirErro<ArgumentOutOfRangeException>("Id zero", () => new Veiculo(0, "AAA1A11", "Gol", 90m));
-ExigirErro<ArgumentOutOfRangeException>("Id negativo", () => new Veiculo(-5, "AAA1A11", "Gol", 90m));
-ExigirErro<ArgumentOutOfRangeException>("Diária zero", () => new Veiculo(3, "AAA1A11", "Gol", 0m));
-ExigirErro<ArgumentOutOfRangeException>("Diária negativa", () => new Veiculo(3, "AAA1A11", "Gol", -10m));
+ExigirErro<ArgumentException>("Placa nula", () => new VeiculoDeDemonstracao(3, null!, "Gol", 90m));
+ExigirErro<ArgumentException>("Placa vazia", () => new VeiculoDeDemonstracao(3, "", "Gol", 90m));
+ExigirErro<ArgumentException>("Placa só com espaços", () => new VeiculoDeDemonstracao(3, "   ", "Gol", 90m));
+ExigirErro<ArgumentException>("Modelo vazio", () => new VeiculoDeDemonstracao(3, "AAA1A11", "", 90m));
+ExigirErro<ArgumentOutOfRangeException>("Id zero", () => new VeiculoDeDemonstracao(0, "AAA1A11", "Gol", 90m));
+ExigirErro<ArgumentOutOfRangeException>("Id negativo", () => new VeiculoDeDemonstracao(-5, "AAA1A11", "Gol", 90m));
+ExigirErro<ArgumentOutOfRangeException>("Diária zero", () => new VeiculoDeDemonstracao(3, "AAA1A11", "Gol", 0m));
+ExigirErro<ArgumentOutOfRangeException>("Diária negativa", () => new VeiculoDeDemonstracao(3, "AAA1A11", "Gol", -10m));
 
 Console.WriteLine("\n--- 3. Validações nas propriedades (setters) (Veiculo) ---");
 ExigirErro<ArgumentException>("Alterar placa para vazia", () => v1.Placa = "");
@@ -71,7 +71,7 @@ ExigirErro<ArgumentOutOfRangeException>("Categoria de CNH inválida", () => new 
 // Novo na Sprint 2 (PB07): agregação Frota–Veiculo
 // ---------------------------------------------------------------------------
 Console.WriteLine("\n--- 5. Agregação Frota–Veiculo ---");
-var v3 = new Veiculo(3, "FRO1A01", "Volkswagen Gol", 110m);
+var v3 = new VeiculoDeDemonstracao(3, "FRO1A01", "Volkswagen Gol", 110m);
 var frota = new Frota("  Frota Centro  ");
 frota.Adicionar(v1);
 frota.Adicionar(v2);
@@ -88,7 +88,7 @@ Verificar("Buscar placa inexistente retorna null", frota.BuscarPorPlaca("ZZZ9Z99
 
 ExigirErro<ArgumentNullException>("Adicionar veículo nulo", () => frota.Adicionar(null!));
 ExigirErro<InvalidOperationException>("Adicionar o mesmo veículo duas vezes", () => frota.Adicionar(v1));
-ExigirErro<InvalidOperationException>("Adicionar outro veículo com placa repetida", () => frota.Adicionar(new Veiculo(50, "ABC1D23", "Outro modelo")));
+ExigirErro<InvalidOperationException>("Adicionar outro veículo com placa repetida", () => frota.Adicionar(new VeiculoDeDemonstracao(50, "ABC1D23", "Outro modelo")));
 ExigirErro<NotSupportedException>("Alterar a lista exposta (somente leitura)", () => ((ICollection<Veiculo>)frota.Veiculos).Add(v1));
 Verificar("A frota continua com 3 veículos após as falhas", frota.Quantidade == 3);
 
@@ -106,12 +106,12 @@ ConfiguradorSistema.Reiniciar();
 Verificar("Depois de reiniciar, nenhum veículo foi contado", ConfiguradorSistema.TotalVeiculosCriados == 0);
 Verificar("A taxa de serviço começa em 10%", ConfiguradorSistema.TaxaServico == ConfiguradorSistema.TaxaServicoPadrao);
 
-_ = new Veiculo(60, "CFG1A01", "Fiat Argo");
-_ = new Veiculo(61, "CFG2B02", "Jeep Renegade", 180m);
+_ = new VeiculoDeDemonstracao(60, "CFG1A01", "Fiat Argo");
+_ = new VeiculoDeDemonstracao(61, "CFG2B02", "Jeep Renegade", 180m);
 Console.WriteLine($"Veículos criados: {ConfiguradorSistema.TotalVeiculosCriados}");
 Verificar("Cada veículo criado é contado", ConfiguradorSistema.TotalVeiculosCriados == 2);
 
-ExigirErro<ArgumentOutOfRangeException>("Criar veículo inválido", () => new Veiculo(0, "CFG3C03", "Fiat Uno"));
+ExigirErro<ArgumentOutOfRangeException>("Criar veículo inválido", () => new VeiculoDeDemonstracao(0, "CFG3C03", "Fiat Uno"));
 Verificar("Veículo inválido não é contado", ConfiguradorSistema.TotalVeiculosCriados == 2);
 
 ConfiguradorSistema.TaxaServico = 0.15m;
@@ -149,7 +149,7 @@ ExigirErro<ArgumentOutOfRangeException>("Carro com diária inválida (validaçã
 // ---------------------------------------------------------------------------
 Console.WriteLine("\n--- 8. Sobrescrita: CalcularAluguel ---");
 ConfiguradorSistema.Reiniciar();
-var veiculoComum = new Veiculo(15, "VEI1A01", "Volkswagen Gol", 100m);
+var veiculoComum = new VeiculoDeDemonstracao(15, "VEI1A01", "Volkswagen Gol", 100m);
 Verificar("Veiculo comum, 3 diárias: 100 × 3 × 1,10 = R$ 330,00", veiculoComum.CalcularAluguel(3) == 330m);
 Verificar("Carro, 3 diárias (abaixo de 7): sem desconto, R$ 330,00", carro.CalcularAluguel(3) == 330m);
 Verificar("Carro, 6 diárias: ainda sem desconto, R$ 660,00", carro.CalcularAluguel(6) == 660m);
@@ -241,5 +241,20 @@ void ExigirErro<TEx>(string descricao, Action acao) where TEx : Exception
     catch (Exception ex)
     {
         Console.WriteLine($"[FALHA] {descricao}: exceção inesperada {ex.GetType().Name}");
+    }
+}
+
+// Veiculo agora é abstrata (Sprint 4). Esta classe mínima só existe para a demonstração
+// conseguir criar um veículo "genérico", sem regra própria de aluguel.
+internal sealed class VeiculoDeDemonstracao : Veiculo
+{
+    public VeiculoDeDemonstracao(int id, string placa, string modelo, decimal valorBaseDiaria)
+        : base(id, placa, modelo, valorBaseDiaria)
+    {
+    }
+
+    public VeiculoDeDemonstracao(int id, string placa, string modelo)
+        : base(id, placa, modelo)
+    {
     }
 }
