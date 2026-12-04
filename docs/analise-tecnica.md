@@ -50,6 +50,8 @@ Motorista–CNH (PB06) ───────────────────
 
 ### PB08 — ConfiguradorSistema (membros estáticos) · sugestão: João
 
+> **Atualização (03/12/2026):** a PB08 foi implementada no PR #18 com outro contrato, que passa a valer: `TaxaServico` (0 a 1, padrão 10%), `TotalVeiculosCriados` (contado pelo construtor de `Veiculo`), `RegistrarVeiculo()` e `Reiniciar()`. O paralelismo dos testes foi desligado para o projeto inteiro (`tests/UrbanDrive.Tests/AssemblyInfo.cs`), o que resolve a armadilha abaixo. O texto a seguir fica como registro da sugestão original.
+
 - Contrato sugerido:
   ```csharp
   public static class ConfiguradorSistema
@@ -73,8 +75,8 @@ Motorista–CNH (PB06) ───────────────────
 
 - Sprint 3: `public virtual decimal CalcularAluguel(int dias)` em `Veiculo`, com `override` em `Carro` e `Patinete`. Na Sprint 4, vira `abstract`.
 - Regras sugeridas (a validar com o grupo):
-  - base = `ValorBaseDiaria × dias + TaxaSeguroDiaria × dias`;
-  - `Carro`: aplica o desconto de longo prazo a partir de N dias;
+  - base = `ValorBaseDiaria × dias × (1 + TaxaServico)` (usando a `TaxaServico` que já existe no `ConfiguradorSistema`);
+  - `Carro`: aplica um desconto de longo prazo a partir de N dias (se o grupo quiser, o percentual e o N entram no `ConfiguradorSistema` no próprio PR da PB11);
   - `Patinete`: sem seguro e com valor mínimo de uma diária.
 - `dias <= 0` → `ArgumentOutOfRangeException`. Usar sempre `decimal`, nunca `double`, para dinheiro.
 - Testes: um por tipo de veículo e um no limite do desconto (N − 1, N, N + 1 dias).
