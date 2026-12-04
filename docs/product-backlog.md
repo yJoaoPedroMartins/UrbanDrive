@@ -15,9 +15,9 @@
 | PB08 | ConfiguradorSistema com membros estáticos (**RF07**) | RF07 | Média | PB02 | 3 | 2 | Concluído |
 | PB09 | Diagrama de classes (inicial e atualizações) | Sprints 1–4 | Média | PB02 | 2 | 1–4 | Em andamento |
 | PB10 | Classes Carro e Patinete (herança, `sealed`) (**RF02**) | RF02 | Alta | PB02 | 5 | 3 | Concluído |
-| PB11 | CalcularAluguel(int dias) com sobrescrita (**RF05**) | RF05 | Alta | PB10, PB08 | 5 | 3 | Em andamento |
+| PB11 | CalcularAluguel(int dias) com sobrescrita (**RF05**) | RF05 | Alta | PB10, PB08 | 5 | 3 | Concluído |
 | PB12 | Sobrecarga RealizarManutencao() / RealizarManutencao(string) (**RF06**) | RF06 | Média | PB10 | 3 | 3 | Concluído |
-| PB13 | Locação (entidade de aluguel) | Seção 3.1 | Média | PB11, PB06 | 5 | 3–4 | Em andamento |
+| PB13 | Locação (entidade de aluguel) | Seção 3.1 | Média | PB11, PB06 | 5 | 3–4 | Concluído |
 | PB14 | Veiculo abstrata + interface IImprimivel / GerarRelatorio() (**RF08**) | RF08 | Alta | PB10 | 5 | 4 | Pendente |
 | PB15 | Interface IEletrico / Recarregar(); CarroEletrico (**RF09**) | RF09 | Alta | PB10, PB14 | 5 | 4 | Em andamento |
 | PB16 | Menu de console: cadastrar e consultar veículos (**RF10**) | RF10 | Alta | PB14 | 5 | 4 | Pendente |
