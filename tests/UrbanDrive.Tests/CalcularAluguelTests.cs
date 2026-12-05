@@ -18,7 +18,7 @@ public class CalcularAluguelTests : IDisposable
         ConfiguradorSistema.Reiniciar();
     }
 
-    private static Veiculo CriarVeiculo(decimal diaria = 100m) => new(1, "ABC1D23", "Fiat Mobi", diaria);
+    private static Veiculo CriarVeiculo(decimal diaria = 100m) => new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi", diaria);
     private static Carro CriarCarro(decimal diaria = 120m) => new(2, "QWE4R56", "Chevrolet Onix", diaria, 4);
     private static Patinete CriarPatinete(decimal diaria = 30m) => new(3, "PAT-001", "Xiaomi M365", diaria, 25);
 

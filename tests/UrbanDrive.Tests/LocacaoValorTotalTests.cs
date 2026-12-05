@@ -29,7 +29,7 @@ public class LocacaoValorTotalTests : IDisposable
     [Fact]
     public void ValorTotal_VeiculoComum_UsaRegraBase()
     {
-        var locacao = CriarLocacao(new Veiculo(1, "ABC1D23", "Fiat Mobi", 100m), 3);
+        var locacao = CriarLocacao(new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi", 100m), 3);
 
         // 100 × 3 × 1,10
         Assert.Equal(330.00m, locacao.ValorTotal);
@@ -64,7 +64,7 @@ public class LocacaoValorTotalTests : IDisposable
     [Fact]
     public void ValorTotal_AcompanhaATaxaDeServicoAtual()
     {
-        var locacao = CriarLocacao(new Veiculo(1, "ABC1D23", "Fiat Mobi", 100m), 3);
+        var locacao = CriarLocacao(new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi", 100m), 3);
 
         ConfiguradorSistema.TaxaServico = 0.20m;
 
@@ -75,7 +75,7 @@ public class LocacaoValorTotalTests : IDisposable
     [Fact]
     public void ToString_MostraOValorTotal()
     {
-        var texto = CriarLocacao(new Veiculo(1, "ABC1D23", "Fiat Mobi", 100m), 3).ToString();
+        var texto = CriarLocacao(new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi", 100m), 3).ToString();
 
         Assert.Contains("Total:", texto);
     }

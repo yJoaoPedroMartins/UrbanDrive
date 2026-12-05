@@ -7,7 +7,7 @@ public class FrotaTests
 {
     private static Veiculo CriarVeiculo(int id = 1, string placa = "ABC1D23", decimal diaria = 100m)
     {
-        return new Veiculo(id, placa, "Fiat Mobi", diaria);
+        return new VeiculoDeTeste(id, placa, "Fiat Mobi", diaria);
     }
 
     [Fact]

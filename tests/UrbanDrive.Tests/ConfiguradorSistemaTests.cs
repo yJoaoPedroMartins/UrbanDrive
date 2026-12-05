@@ -63,8 +63,8 @@ public class ConfiguradorSistemaTests : IDisposable
     [Fact]
     public void TotalVeiculosCriados_AumentaACadaVeiculoCriado()
     {
-        _ = new Veiculo(1, "ABC1D23", "Fiat Mobi", 120m);
-        _ = new Veiculo(2, "XYZ9K87", "Gol", 90m);
+        _ = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi", 120m);
+        _ = new VeiculoDeTeste(2, "XYZ9K87", "Gol", 90m);
 
         Assert.Equal(2, ConfiguradorSistema.TotalVeiculosCriados);
     }
@@ -72,7 +72,7 @@ public class ConfiguradorSistemaTests : IDisposable
     [Fact]
     public void TotalVeiculosCriados_ConstrutorReduzido_ContaUmaVez()
     {
-        _ = new Veiculo(1, "ABC1D23", "Fiat Mobi");
+        _ = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi");
 
         Assert.Equal(1, ConfiguradorSistema.TotalVeiculosCriados);
     }
@@ -80,7 +80,7 @@ public class ConfiguradorSistemaTests : IDisposable
     [Fact]
     public void TotalVeiculosCriados_CriacaoInvalida_NaoEhContada()
     {
-        Assert.Throws<ArgumentException>(() => new Veiculo(1, "", "Gol", 90m));
+        Assert.Throws<ArgumentException>(() => new VeiculoDeTeste(1, "", "Gol", 90m));
 
         Assert.Equal(0, ConfiguradorSistema.TotalVeiculosCriados);
     }
@@ -89,7 +89,7 @@ public class ConfiguradorSistemaTests : IDisposable
     public void Reiniciar_VoltaTaxaAoPadraoEZeraContador()
     {
         ConfiguradorSistema.TaxaServico = 0.50m;
-        _ = new Veiculo(1, "ABC1D23", "Fiat Mobi", 120m);
+        _ = new VeiculoDeTeste(1, "ABC1D23", "Fiat Mobi", 120m);
 
         ConfiguradorSistema.Reiniciar();
 

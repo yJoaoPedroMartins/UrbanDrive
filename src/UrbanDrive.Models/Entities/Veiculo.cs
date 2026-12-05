@@ -1,13 +1,15 @@
 using UrbanDrive.Models.Configuracao;
+using UrbanDrive.Models.Interfaces;
 
 namespace UrbanDrive.Models.Entities;
 
 /// <summary>
 /// Representa um veículo gerenciado pelo UrbanDrive.
-/// Sprint 1: classe concreta com encapsulamento e validações.
-/// (Será transformada em classe abstrata na Sprint 4.)
+/// Sprint 1: encapsulamento e validações.
+/// Sprint 4: a classe virou abstrata, então não dá mais para fazer <c>new Veiculo(...)</c>;
+/// só se criam objetos das classes filhas (<see cref="Carro"/>, <see cref="Patinete"/>...).
 /// </summary>
-public class Veiculo
+public abstract class Veiculo : IImprimivel
 {
     // Atributos privados (encapsulamento)
     private int _id;
@@ -86,6 +88,20 @@ public class Veiculo
 
     public override string ToString() =>
         $"Veículo #{Id} | Placa: {Placa} | Modelo: {Modelo} | Diária-base: {ValorBaseDiaria:C2}";
+
+    // ---- Relatório (Sprint 4 - PB14): implementa IImprimivel ----
+
+    /// <summary>
+    /// Gera o relatório do veículo, uma informação por linha.
+    /// A linha "Tipo" mostra a classe real do objeto (Carro, Patinete...).
+    /// </summary>
+    public virtual string GerarRelatorio() => string.Join(Environment.NewLine,
+        $"=== Relatório do veículo #{Id} ===",
+        $"Tipo: {GetType().Name}",
+        $"Placa: {Placa}",
+        $"Modelo: {Modelo}",
+        $"Diária-base: {ValorBaseDiaria:C2}",
+        $"Manutenções realizadas: {HistoricoManutencoes.Count}");
 
     // ---- Aluguel (Sprint 3 - PB11): CalcularAluguel com sobrescrita ----
 
