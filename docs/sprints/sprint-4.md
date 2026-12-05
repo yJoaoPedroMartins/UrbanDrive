@@ -1,14 +1,14 @@
 # Planejamento da Sprint 4 — UrbanDrive
 
-> **Status: planejada.** Divisão aprovada no PR #14 (04/12/2026). A sprint começa depois do fechamento da Sprint 3; PB15 (#26) e o rascunho da PB17 (#27) já estão em revisão.
+> **Status: concluída.** Planejamento aprovado no PR #14 (04/12/2026). Resultado e retrospectiva nas seções G e H. Falta apenas o ensaio cronometrado da apresentação (T16).
 
 ## A. Identificação
 
 - **Grupo:** UrbanDrive — Trabalho Prático de POO (PUC Minas)
 - **Integrantes:** Gabriel Henrique Duarte Ferraz; João Pedro dos Santos Martins; Victor Bryan Ferreira Lopes
 - **Número da sprint:** 4 (última)
-- **Período:** a definir pelo grupo (começa depois do fechamento da Sprint 3; termina antes da entrega final)
-- **Responsável pelo acompanhamento:** a definir pelo grupo
+- **Período:** 04/12/2026 a 04/12/2026 (definido no fechamento, a partir do histórico do repositório: do merge do #35, que fechou a Sprint 3, até a demonstração final e as evidências)
+- **Responsável pelo acompanhamento:** Victor Bryan Ferreira Lopes (assumido porque o Gabriel esteve indisponível durante a sprint)
 
 ## B. Objetivo da sprint
 
@@ -80,11 +80,43 @@ Total estimado: 24 h (Gabriel 7 h, João 6 h, Victor 6 h, mais 5 h de todos). Ca
 
 ## G. Resultado da sprint
 
-A preencher ao final da sprint, sem alterar as seções A a F.
+> Resultado montado em 04/12/2026 a partir do histórico do repositório. As horas seguem a estimativa do planejamento (seção D), porque o tempo real por tarefa não foi medido durante a sprint; cada integrante pode corrigir a própria linha. Os itens B a F acima são o planejamento original e **não foram alterados**; na seção A só foram preenchidos o período e o responsável, que estavam "a definir".
+
+| Item ou tarefa | Responsável | Situação | Evidência | Horas | Observações |
+|----------------|-------------|----------|-----------|-------|-------------|
+| PB14 / T01 | Victor | Concluído | PR #36; `Veiculo.cs`, `VeiculoDeTeste.cs`, testes e `Program.cs` | 2 h | `Veiculo` passou a ser `abstract`; todos os testes e a demonstração migraram para subclasses mínimas. Entrou sozinho e primeiro, como combinado. Revisado e mergeado pelo João. |
+| PB14 / T02 | João (planejada para o Victor) | Concluído | PR #38; `IImprimivel.cs`, `Veiculo.cs`, `Frota.cs`, `Locacao.cs` | 2 h | `GerarRelatorio()` em veículo, frota e locação. Escrita pelo João; o Victor revisou e fez o merge. |
+| PB14 / T03 | Victor | Concluído | PR #39; `ImprimivelTests.cs` | 1 h | 11 testes. Revisado e mergeado pelo João. |
+| PB15 / T04–T06 | Gabriel | Concluído | PR #26; `IEletrico.cs`, `CarroEletrico.cs`, `Patinete.cs`, `EletricoTests.cs` | 5 h | 20 testes. `CarroEletrico` é `sealed`, herda de `Carro` e implementa `IEletrico`; o `Patinete` também implementa. Usa a regra de aluguel do `Carro`. Revisado e mergeado pelo Victor. |
+| PB16 / T07 e T10 | João | Concluído | PR #40; `CadastroService.cs`, `CadastroServiceTests.cs` | 3 h | 18 testes. Id sequencial, placa repetida e dados inválidos rejeitados sem alterar a frota. Revisado e mergeado pelo Victor. |
+| PB16 / T09 | João | Concluído | PR #41; `Demonstracao.cs`, `Program.cs`, `ci.yml` | 1 h | A demonstração só roda com `--demo`, e o CI foi ajustado no mesmo PR. Revisado e mergeado pelo Victor. |
+| PB16 / T08 | João | Concluído | PR #42; `Menu.cs`, `Program.cs` | 2 h | Cadastro e consulta de carros e patinetes; entrada inválida mostra a mensagem e volta ao menu. Revisado e mergeado pelo Victor. |
+| PB09 / T11 | Victor | Concluído | PR #43; `docs/diagramas/classes-sprint4.md` | 1 h | Diagrama final com interfaces, `CarroEletrico`, `CadastroService` e `Menu`. Revisado e mergeado pelo João. |
+| PB17 / T12 | Gabriel (rascunho) e Victor (versão final) | Concluído | PR #27; `docs/instalacao.md` | 1 h | Guia final com o passo a passo da apresentação (menu e `--demo`). Mergeado pelo João. |
+| PB17 / T13 | Victor (planejada para o Gabriel) | Concluído | PR #44 e PR das evidências; `Demonstracao.cs`, `saida-testes-sprint4.txt`, `saida-demonstracao-sprint4.txt` | 1 h | 209 testes aprovados e demonstração com 122 de 122 verificações. A demonstração ainda era a da Sprint 3 e foi ampliada com as seções 11 a 14. |
+| PB17 / T14 | Todos | Concluído | `docs/relatorio-final.md` | 2 h | Relação RF → classe → teste e conceitos de POO aplicados. |
+| T15 | Todos | Concluído | Revisões nos PRs | 1 h | Todos os PRs de código da sprint tiveram revisão de outro integrante (autor ≠ revisor). |
+| T16 | Todos | Pendente | `docs/apresentacao/roteiro-pitch.md` e o deck da apresentação | 1 h | Roteiro e deck prontos; falta o ensaio cronometrado, de no máximo 7 minutos. |
+| T17 | Todos | Concluído | Esta seção e o PR `validacao` → `main` | 1 h | O PR para a `main` só é aberto depois do merge deste fechamento, das evidências e do relatório final. |
+
+**Pontos planejados:** 22. **Pontos entregues:** 22 de 22 (PB14 = 5, PB15 = 5, PB16 = 5, PB17 = 5, PB09 = 2). A PB17 está entregue nos seus critérios de aceitação (guia, evidências e relatório); o ensaio (T16) é a única tarefa em aberto.
+
+**Testes:** 158 ao fim da Sprint 3; **209** ao fim da Sprint 4 (+51: `CadastroServiceTests` 18, `EletricoTests` 20, `ImprimivelTests` 11 e 2 novos em `VeiculoTests`). Demonstração: **122 de 122** verificações. CI verde em todos os PRs.
+
+**Horas:** planejadas 24 h; registradas 24 h (Gabriel 5 h, João 8 h, Victor 6 h e 5 h de todos), pela estimativa do planejamento. Os 2 h da T02 (planejada para o Victor) entram nas horas do João, que a executou; a T13 (planejada para o Gabriel) e a versão final da T12 entram nas horas do Victor.
+
+### Fora do planejamento, mas entregue na sprint
+
+- Atualização do roteiro do pitch (PR #37) e deck da apresentação com as falas divididas entre os três.
+- Seção 4 do guia de instalação: passo a passo para apresentar a aplicação funcionando.
+- Ampliação da demonstração automática com as seções 11 a 14 (interfaces, `CarroEletrico`, polimorfismo e `CadastroService`).
 
 ## H. Retrospectiva
 
-A preencher ao final da sprint.
+- **O que funcionou bem?** A ordem de merge combinada (T01 sozinho e primeiro, depois as demais) evitou conflitos. Todos os PRs de código tiveram revisão de outro integrante e CI verde antes do merge. O código ficou separado do console: o menu só lê e mostra, e o `CadastroService` concentra as regras, o que permitiu testá-las. A sprint terminou com 209 testes e 122 de 122 verificações na demonstração, e os 22 pontos foram entregues.
+- **Quais foram as principais dificuldades?** (1) O Gabriel ficou indisponível durante a sprint; a T02, a T11, a versão final da T12 e a T13 foram refeitas entre o João e o Victor, e a carga ficou diferente da planejada. (2) Um commit de `IImprimivel.cs` foi enviado direto para a `validacao`, repetindo o problema da Sprint 3; desta vez não quebrou o build. (3) A demonstração automática ainda mostrava só a Sprint 3 e só foi percebida na hora de gerar as evidências. (4) O menu cobre veículos; motorista, CNH e locação aparecem só na demonstração automática. (5) As horas reais não foram medidas de novo.
+- **O planejamento foi adequado ao esforço necessário?** Sim em escopo: os 22 pontos foram entregues e as 24 h planejadas bateram com as registradas, mas pela estimativa, não por medição. A divisão entre pessoas precisou ser refeita no meio da sprint.
+- **O que deverá ser melhorado em projetos futuros?** (1) Nada vai direto para a ramificação de integração; ativar a proteção da `validacao` no GitHub. (2) Medir as horas durante o trabalho, não depois. (3) Conferir a demonstração e as evidências a cada PR, e não só no fim. (4) Combinar logo no início quem cobre as tarefas de quem estiver indisponível.
 
 ## Histórico de alterações deste documento
 
@@ -92,3 +124,4 @@ A preencher ao final da sprint.
 |------|-----------|--------|
 | 03/12/2026 | Versão inicial (proposta de planejamento). | Planejamento da Sprint 4. |
 | 04/12/2026 | Registrada a dependência da T02 com a `Locacao`. | Revisão do PR #14. |
+| 04/12/2026 | Status em concluída; período, responsável, resultado (G) e retrospectiva (H) preenchidos. | Fechamento da Sprint 4. |
