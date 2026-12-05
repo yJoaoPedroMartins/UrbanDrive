@@ -1,54 +1,39 @@
-# Pendências por integrante — UrbanDrive
+# Pendências — UrbanDrive
 
-> Atualizado em **04/12/2026**, depois do merge do #33. Cada integrante marca `[x]` no próprio item quando o PR correspondente for mergeado na `validacao`.
-> Os responsáveis seguem os planejamentos aprovados das sprints 3 (#13) e 4 (#14).
+> Atualizado em **04/12/2026**, depois do fechamento do código da Sprint 4. Todas as tarefas de código e de documentação das sprints 1 a 4 estão mergeadas na `validacao`.
 
 ## Fluxo combinado
 
 `feature/*` (commits de quem fez o trabalho) → PR revisado por **outro** integrante → `validacao` (CI verde: build, testes e demonstração) → PR no fim da sprint → `main`.
 
-**Nada vai direto para a `validacao`.** Em 04/12 um commit só de testes foi enviado direto para lá, sem o código correspondente. O build quebrou e o CI ficou vermelho até o merge do #28. Se o CI da `validacao` ficar vermelho, a prioridade do grupo é consertar antes de mergear qualquer outro PR.
+**Nada vai direto para a `validacao`.** Isso já falhou duas vezes (um commit só de testes na Sprint 3, que quebrou o build, e um commit de `IImprimivel.cs` na Sprint 4, que não quebrou). Se o CI da `validacao` ficar vermelho, a prioridade do grupo é consertar antes de mergear qualquer outro PR.
 
-## Ações imediatas — fechar a Sprint 3
+## O que falta
 
-| Ação | Quem | PR | Situação |
-|------|------|----|----------|
-| Revisar as evidências da Sprint 3 (T12) | João ou Victor | [#34](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/34) | concluída (mergeado em 04/12) |
-| Revisar este quadro e o resultado da Sprint 3 | João ou Victor | [#31](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/31) | aguardando revisão |
-| Conferir as horas da Sprint 3 (registradas pela estimativa do planejamento) | Todos | #31 | cada um corrige a própria linha, se precisar |
-| Ler e aprovar a retrospectiva da Sprint 3 | Todos | #31 | preenchida, falta o grupo confirmar |
-| PR `validacao` → `main` (fecha a Sprint 3) | Todos aprovam | — | depois dos itens acima |
+| Ação | Quem | Situação |
+|------|------|----------|
+| Ensaio cronometrado da apresentação (no máximo 7 minutos) e prints de reserva da demonstração | Todos | pendente |
+| Preencher os campos `[__]` do deck e do roteiro com os números reais | Victor | pendente |
+| Cada um conferir a própria linha de horas nos documentos das sprints | Todos | pendente |
+| PR final `validacao` → `main` (leva a Sprint 4 para a `main`) | Todos aprovam | depois do merge deste PR |
 
-## Sprint 3
-
-| Tarefa | Responsável | PR | Situação |
-|--------|-------------|----|----------|
-| T01–T03 — `Carro` e `Patinete` (PB10) | Gabriel | [#24](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/24) | concluída |
-| T04–T05 — `CalcularAluguel` e testes (PB11) | João (planejado); feito pelo Gabriel | [#29](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/29) | concluída |
-| T06–T07 — `RealizarManutencao` e testes (PB12) | Victor | [#28](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/28) | concluída |
-| T08 — `Locacao` (PB13) | Gabriel | [#25](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/25) | concluída |
-| T09 — `ValorTotal` da `Locacao` (PB13) | João (planejado); feito pelo Gabriel | [#30](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/30) | concluída |
-| T10 — Diagrama da Sprint 3 (PB09) | Victor | [#32](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/32) | concluída |
-| T11 — Demonstração da Sprint 3 | Victor | [#33](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/33) | concluída |
-| T12 — Evidências da Sprint 3 | Gabriel | [#34](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/34) | concluída |
-| T13 — Revisão cruzada | Todos | — | concluída |
-| T14 — Resultado, retrospectiva e PR para a `main` | Todos | [#31](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/31) | resultado pronto; PR para a `main` depois do #31 |
-
-## Sprint 4
+## Quem fez o quê na Sprint 4
 
 | Tarefa | Responsável | PR | Situação |
 |--------|-------------|----|----------|
-| T01 — `Veiculo` abstrata e `VeiculoDeTeste` (PR único, entra primeiro e sozinho) | Victor | — | não iniciada |
-| T02–T03 — `IImprimivel` e testes (PB14) | Victor | — | não iniciada |
-| T04–T06 — `IEletrico`, `CarroEletrico` e testes (PB15) | Gabriel | [#26](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/26) | em revisão |
-| T07–T10 — `CadastroService`, menu, `--demo` e testes (PB16) | João | — | não iniciada |
-| T11 — Diagrama final | Victor | — | não iniciada |
-| T12 — Guia de instalação e README final | Gabriel | [#27](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/27) | rascunho em revisão; versão final depois do menu |
-| T13 — Evidências finais | Gabriel | — | no fim da sprint |
-| T14–T17 — Relatório final, revisões, ensaio do pitch e PR final | Todos | — | no fim da sprint |
-| Definir o período da Sprint 4 | Todos | — | pendente |
+| T01 — `Veiculo` abstrata e `VeiculoDeTeste` | Victor | [#36](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/36) | concluída |
+| T02 — `IImprimivel` | João (planejada para o Victor) | [#38](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/38) | concluída |
+| T03 — Testes de `IImprimivel` | Victor | [#39](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/39) | concluída |
+| T04–T06 — `IEletrico`, `CarroEletrico` e testes | Gabriel | [#26](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/26) | concluída |
+| T07 e T10 — `CadastroService` e testes | João | [#40](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/40) | concluída |
+| T09 — Demonstração atrás de `--demo` e CI | João | [#41](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/41) | concluída |
+| T08 — Menu de console | João | [#42](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/42) | concluída |
+| T11 — Diagrama final | Victor | [#43](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/43) | concluída |
+| T12 — Guia de instalação e README final | Gabriel (rascunho) e Victor (versão final) | [#27](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/27) | concluída |
+| T13 — Evidências finais e demonstração da Sprint 4 | Victor (planejada para o Gabriel) | [#44](https://github.com/yJoaoPedroMartins/UrbanDrive/pull/44) e PR das evidências | concluída |
+| T14 — Relatório final | Todos | este PR | concluída |
+| T15 — Revisão cruzada | Todos | — | concluída |
+| T16 — Ensaio da apresentação | Todos | — | pendente |
+| T17 — Resultado, retrospectiva e PR final | Todos | este PR e o PR `validacao` → `main` | resultado pronto; PR final depois deste |
 
-## Todos
-
-- [ ] Registrar as horas reais de cada tarefa durante a sprint (não depois)
-- [ ] Ao fim de cada sprint: preencher resultado e retrospectiva, atualizar o Product Backlog e abrir o PR `validacao` → `main`
+As sprints 1 a 3 estão concluídas e na `main`; o detalhe de cada uma está em `docs/sprints/`.
