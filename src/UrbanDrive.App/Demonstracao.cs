@@ -1,10 +1,12 @@
 using UrbanDrive.Models.Configuracao;
 using UrbanDrive.Models.Entities;
+using UrbanDrive.Models.Interfaces;
+using UrbanDrive.Models.Services;
 
 namespace UrbanDrive.App;
 
 /// <summary>
-/// Demonstração automática do UrbanDrive (Sprints 1 a 3). Roda com <c>dotnet run -- --demo</c>
+/// Demonstração automática do UrbanDrive (Sprints 1 a 4). Roda com <c>dotnet run -- --demo</c>
 /// e devolve código 1 se alguma verificação falhar (é o que o CI usa).
 /// </summary>
 internal static class Demonstracao
@@ -13,7 +15,7 @@ internal static class Demonstracao
     {
         int aprovados = 0, total = 0;
 
-        Console.WriteLine("=== UrbanDrive — Sprint 3: demonstração ===\n");
+        Console.WriteLine("=== UrbanDrive — Sprint 4: demonstração ===\n");
 
         // ---------------------------------------------------------------------------
         // Parte da Sprint 1 (mantida): criação e validação de Veiculo
@@ -141,7 +143,7 @@ internal static class Demonstracao
         Verificar("Carro herda de Veiculo", typeof(Veiculo).IsAssignableFrom(typeof(Carro)));
         Verificar("Patinete herda de Veiculo", typeof(Veiculo).IsAssignableFrom(typeof(Patinete)));
         Verificar("Patinete é sealed (ninguém herda dele)", typeof(Patinete).IsSealed);
-        Verificar("Carro não é sealed (o CarroEletrico herdará dele)", !typeof(Carro).IsSealed);
+        Verificar("Carro não é sealed (o CarroEletrico herda dele)", !typeof(Carro).IsSealed);
         Verificar("A placa do Carro usa a validação da classe base", carro.Placa == "CAR1A01");
         Verificar("Construtor reduzido do Carro: 4 portas e diária padrão", carroSimples.QuantidadePortas == 4 && carroSimples.ValorBaseDiaria == Veiculo.ValorDiariaPadrao);
         ExigirErro<ArgumentOutOfRangeException>("Carro com 1 porta", () => new Carro(13, "CAR3C03", "Fiat Uno", 100m, 1));
@@ -219,6 +221,78 @@ internal static class Demonstracao
         ExigirErro<ArgumentNullException>("Locação sem veículo", () => new Locacao(3, maria, null!, inicioLocacao, 3));
         ExigirErro<ArgumentOutOfRangeException>("Locação com 0 diárias", () => new Locacao(3, maria, carro, inicioLocacao, 0));
         ExigirErro<ArgumentException>("Locação com motorista de CNH vencida", () => new Locacao(3, joao, carro, inicioLocacao, 3));
+
+        // ---------------------------------------------------------------------------
+        // Novo na Sprint 4 (PB14): Veiculo abstrata e interface IImprimivel
+        // ---------------------------------------------------------------------------
+        Console.WriteLine("\n--- 11. Abstração e interface: IImprimivel ---");
+        Verificar("Veiculo é abstrata (não pode ser instanciada)", typeof(Veiculo).IsAbstract);
+        Verificar("Veiculo, Frota e Locacao implementam IImprimivel",
+            typeof(IImprimivel).IsAssignableFrom(typeof(Veiculo))
+            && typeof(IImprimivel).IsAssignableFrom(typeof(Frota))
+            && typeof(IImprimivel).IsAssignableFrom(typeof(Locacao)));
+        Verificar("Carro e Patinete também são IImprimivel (por herança)", carro is IImprimivel && patinete is IImprimivel);
+
+        var imprimiveis = new List<IImprimivel> { carro, patinete, frota, locacaoCarro };
+        foreach (IImprimivel item in imprimiveis)
+        {
+            Console.WriteLine(item.GerarRelatorio());
+            Console.WriteLine();
+        }
+        Verificar("Cada IImprimivel gera o seu relatório pela interface", imprimiveis.All(i => i.GerarRelatorio().StartsWith("=== Relatório")));
+
+        // ---------------------------------------------------------------------------
+        // Novo na Sprint 4 (PB15): interface IEletrico e CarroEletrico
+        // ---------------------------------------------------------------------------
+        Console.WriteLine("\n--- 12. Interface IEletrico: CarroEletrico e Patinete ---");
+        var dolphin = new CarroEletrico(20, "ele1c01", "BYD Dolphin", 150m, 5, 40);
+        var scooter = new Patinete(21, "PAT-002", "Ninebot Max", 35m, 30, 20);
+        Console.WriteLine(dolphin);
+        Console.WriteLine(scooter);
+        Verificar("CarroEletrico herda de Carro e implementa IEletrico",
+            typeof(Carro).IsAssignableFrom(typeof(CarroEletrico)) && typeof(IEletrico).IsAssignableFrom(typeof(CarroEletrico)));
+        Verificar("Patinete implementa IEletrico sem herdar de Carro",
+            typeof(IEletrico).IsAssignableFrom(typeof(Patinete)) && !typeof(Carro).IsAssignableFrom(typeof(Patinete)));
+        Verificar("CarroEletrico é sealed (folha da hierarquia)", typeof(CarroEletrico).IsSealed);
+        Verificar("A placa do CarroEletrico usa a validação da classe base", dolphin.Placa == "ELE1C01");
+        Verificar("Bateria informada no construtor: 40% e 20%", dolphin.NivelBateria == 40 && scooter.NivelBateria == 20);
+        Verificar("Construtor sem bateria começa com 100%", new CarroEletrico(22, "ELE2C02", "Chevrolet Bolt", 120m, 4).NivelBateria == 100);
+
+        var eletricos = new List<IEletrico> { dolphin, scooter };
+        foreach (IEletrico eletrico in eletricos)
+            eletrico.Recarregar();
+        Console.WriteLine($"Depois de recarregar pela interface: {dolphin.NivelBateria}% e {scooter.NivelBateria}%");
+        Verificar("Recarregar pela interface leva os dois a 100%", eletricos.All(e => e.NivelBateria == IEletrico.NivelMaximo));
+        ExigirErro<ArgumentOutOfRangeException>("CarroEletrico com bateria acima de 100", () => new CarroEletrico(23, "ELE3C03", "Chevrolet Bolt", 120m, 4, 101));
+        ExigirErro<ArgumentOutOfRangeException>("Patinete com bateria negativa", () => new Patinete(24, "PAT-003", "Ninebot Max", 35m, 30, -1));
+
+        // ---------------------------------------------------------------------------
+        // Novo na Sprint 4: polimorfismo com toda a hierarquia (CarroEletrico usa a regra do Carro)
+        // ---------------------------------------------------------------------------
+        Console.WriteLine("\n--- 13. Polimorfismo: uma chamada, três preços (7 diárias) ---");
+        Veiculo[] todosOsTipos = { carro, dolphin, patinete };
+        foreach (Veiculo item in todosOsTipos)
+            Console.WriteLine($"  {item.Modelo}: {item.CalcularAluguel(7):C2}");
+        Verificar("CarroEletrico usa a regra do Carro: 150 × 7 × 1,10 com 10% de desconto = R$ 1.039,50", dolphin.CalcularAluguel(7) == 1039.50m);
+        Verificar("Patinete, 7 diárias: isento da taxa, R$ 210,00", patinete.CalcularAluguel(7) == 210m);
+        Verificar("Soma dos três tipos (693 + 1.039,50 + 210)", todosOsTipos.Sum(v => v.CalcularAluguel(7)) == 1942.50m);
+
+        // ---------------------------------------------------------------------------
+        // Novo na Sprint 4 (PB16): CadastroService, usado pelo menu de console
+        // ---------------------------------------------------------------------------
+        Console.WriteLine("\n--- 14. CadastroService (usado pelo menu) ---");
+        var cadastro = new CadastroService();
+        var carroCadastrado = cadastro.CadastrarCarro("cad1a01", "Fiat Mobi", 100m, 4);
+        var patineteCadastrado = cadastro.CadastrarPatinete("PAT-100", "Xiaomi M365", 30m, 25);
+        Console.WriteLine(carroCadastrado);
+        Console.WriteLine(patineteCadastrado);
+        Verificar("Os ids são sequenciais: 1 e 2", carroCadastrado.Id == 1 && patineteCadastrado.Id == 2);
+        Verificar("O serviço lista os 2 veículos cadastrados", cadastro.Listar().Count == 2);
+        Verificar("Buscar pela placa ignora maiúsculas", ReferenceEquals(cadastro.BuscarPorPlaca("CAD1A01"), carroCadastrado));
+        Verificar("Buscar placa inexistente retorna null", cadastro.BuscarPorPlaca("ZZZ9Z99") is null);
+        ExigirErro<ArgumentException>("Cadastrar carro com placa vazia", () => cadastro.CadastrarCarro("", "Fiat Mobi", 100m, 4));
+        ExigirErro<InvalidOperationException>("Cadastrar carro com placa repetida", () => cadastro.CadastrarCarro("CAD1A01", "Fiat Uno", 90m, 4));
+        Verificar("Os erros não adicionaram nada: continuam 2 veículos", cadastro.Quantidade == 2);
 
         Console.WriteLine($"\n=== Resultado: {aprovados}/{total} verificações aprovadas ===");
         return aprovados == total ? 0 : 1;
