@@ -3,7 +3,7 @@
 > Modelo de apresentação imaginando o projeto **concluído** (sprints 1 a 4 entregues).
 > Duração-alvo: **7 minutos**, 12 slides, com as falas divididas entre os três integrantes.
 > Itens entre colchetes, como `[__]`, são números que só existirão no fim do projeto. Preencha com os valores reais, **nunca com estimativas**.
-> **Estado em 04/12/2026:** as sprints 1 a 3 estão na `main`; o código e os documentos da Sprint 4 estão na `validacao` (209 testes sem falhas e demonstração com 122 de 122 verificações). Os `[__]` que restam (slide 8) dependem do fechamento do PR final e do ensaio.
+> **Estado em 04/12/2026:** as sprints 1 a 3 estão na `main`; o código e os documentos da Sprint 4 estão na `validacao` (209 testes sem falhas e demonstração com 122 de 122 verificações). Todos os números do deck foram preenchidos com valores reais; falta só o ensaio.
 
 ## Identidade visual sugerida
 
@@ -147,8 +147,8 @@ foreach (Veiculo v in frota.Veiculos)
 - **Título:** Cada regra de negócio tem um teste
 - **Três números:**
   - **209** testes automatizados (xUnit), sem falhas (eram 158 ao fim da Sprint 3)
-  - **100%** dos PRs com CI verde antes do merge (confirmar no GitHub antes de apresentar)
-  - **[__]** de **[__]** Pull Requests revisados por outro integrante (contagem real no fim; o PR #18 entrou sem revisão)
+  - **100%** dos PRs com CI verde antes do merge (conferido no GitHub em 04/12/2026: nenhum PR mergeado com CI vermelho)
+  - **34** de **48** Pull Requests aprovados por outro integrante (conferido no GitHub em 04/12/2026; o PR #18 e alguns de planejamento entraram sem aprovação formal)
 - **Faixa do CI:** push → build → testes → demonstração ✓
 
 **Victor (~30 s):** "Cada push dispara o GitHub Actions, que compila, roda os testes e executa a demonstração. Se algo quebra, o PR fica vermelho e o grupo combinou não mergear até corrigir. Os testes também documentam as regras: CNH vencida, placa vazia, diária negativa."
