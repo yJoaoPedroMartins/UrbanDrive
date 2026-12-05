@@ -3,7 +3,7 @@
 > Modelo de apresentação imaginando o projeto **concluído** (sprints 1 a 4 entregues).
 > Duração-alvo: **7 minutos**, 12 slides, com as falas divididas entre os três integrantes.
 > Itens entre colchetes, como `[__]`, são números que só existirão no fim do projeto. Preencha com os valores reais, **nunca com estimativas**.
-> **Estado em 04/12/2026:** as sprints 1 a 3 estão concluídas e na `main`; a Sprint 4 está em andamento (a PB14, `Veiculo` abstrata, já foi mergeada na `validacao` pelo PR #36). O que depende da Sprint 4 (interfaces, `CarroEletrico`, menu) continua descrito como previsto.
+> **Estado em 04/12/2026:** as sprints 1 a 3 estão na `main`; o código e os documentos da Sprint 4 estão na `validacao` (209 testes sem falhas e demonstração com 122 de 122 verificações). Os `[__]` que restam (slide 8) dependem do fechamento do PR final e do ensaio.
 
 ## Identidade visual sugerida
 
@@ -73,14 +73,17 @@ Regras:
   4. **Realizar locação:** CNH conferida e preço calculado.
   5. **Gerar relatório:** uma interface, qualquer objeto.
 
-**João (~1 min 30 s): demonstração ao vivo no menu de console.**
-Roteiro de cliques:
-1. cadastrar um `Carro` e um `Patinete`;
-2. tentar cadastrar um veículo com placa vazia e mostrar a mensagem de erro;
-3. cadastrar um motorista com CNH válida;
-4. locar o carro por 7 dias e mostrar o valor;
-5. tentar locar com um motorista de CNH vencida e mostrar a recusa;
-6. listar o relatório da frota.
+**João (~1 min 30 s): demonstração ao vivo em dois momentos.**
+
+*Parte 1, no menu de console (~1 min):* `dotnet run --project src/UrbanDrive.App`
+1. opção 1: cadastrar um `Carro` (placa `ABC1D23`, modelo `Fiat Mobi`, diária `100,00`, `4` portas);
+2. opção 2: cadastrar um `Patinete` (código `PAT-001`, modelo `Xiaomi M365`, diária `30,00`, autonomia `25`);
+3. opção 1 com a placa em branco: mostrar a mensagem de erro e que o menu continua funcionando;
+4. opção 3 (listar) e opção 5 (relatório da frota).
+
+*Parte 2, demonstração automática (~30 s):* `dotnet run --project src/UrbanDrive.App -- --demo`. Mostrar a locação do carro por 7 dias, a recusa do motorista com CNH vencida e a linha final **"Resultado: 122/122 verificações aprovadas"**.
+
+O menu cobre o cadastro e a consulta de veículos; motorista, CNH e locação aparecem na demonstração automática. Passo a passo completo em `docs/instalacao.md`, seção 4.
 
 *Plano B:* prints de cada passo no slide seguinte oculto.
 
@@ -131,11 +134,11 @@ foreach (Veiculo v in frota.Veiculos)
 }
 ```
 
-- **Saída** (preencher com a execução real):
-  - Fiat Mobi: R$ [__]
-  - BYD Dolphin (elétrico, desconto verde): R$ [__]
-  - Patinete X1: R$ [__]
-- **Valores já confirmados na demonstração da Sprint 3** (use como conferência da saída final): `Carro` com diária de R$ 100,00 e 7 diárias = **R$ 693,00** (taxa de 10% e depois 10% de desconto de longo prazo); `Patinete` com 3 diárias = **R$ 90,00** (isento da taxa de serviço).
+- **Saída** (7 diárias; valores da seção 13 da demonstração, confirmados na execução final com 122 de 122 verificações):
+  - Fiat Argo (carro, diária R$ 100,00): R$ 693,00
+  - BYD Dolphin (carro elétrico, diária R$ 150,00): R$ 1.039,50
+  - Xiaomi M365 (patinete, diária R$ 30,00): R$ 210,00
+- **Como cada valor nasce:** o `Carro` cobra diária × dias × (1 + taxa de 10%) e dá 10% de desconto a partir de 7 diárias; o `CarroEletrico` herda essa mesma regra do `Carro` (ele se diferencia pela bateria e por `Recarregar()`, não pelo preço); o `Patinete` é isento da taxa de serviço.
 
 **Gabriel (~30 s):** "Este é o coração do projeto. O laço não tem nenhum *if* de tipo. Se amanhã entrar uma moto, criamos a classe `Moto`, sobrescrevemos `CalcularAluguel` e este código não muda."
 
@@ -143,7 +146,7 @@ foreach (Veiculo v in frota.Veiculos)
 
 - **Título:** Cada regra de negócio tem um teste
 - **Três números:**
-  - **[__]** testes automatizados (xUnit) (eram 158 ao fim da Sprint 3; a contagem final sai depois da Sprint 4)
+  - **209** testes automatizados (xUnit), sem falhas (eram 158 ao fim da Sprint 3)
   - **100%** dos PRs com CI verde antes do merge (confirmar no GitHub antes de apresentar)
   - **[__]** de **[__]** Pull Requests revisados por outro integrante (contagem real no fim; o PR #18 entrou sem revisão)
 - **Faixa do CI:** push → build → testes → demonstração ✓
@@ -173,9 +176,9 @@ foreach (Veiculo v in frota.Veiculos)
 
 > Preencher com o que **cada um realmente entregou**: o `git log` e os PRs são a fonte. Abaixo está a divisão planejada.
 
-- **Gabriel Henrique Duarte Ferraz:** CI e fluxo de validação; `Motorista`–`CNH`; `Carro`/`Patinete`; `CalcularAluguel`; `Locacao` e `ValorTotal`; evidências das sprints. *Previsto na Sprint 4:* `CarroEletrico` e `IEletrico`; guia de instalação.
-- **João Pedro dos Santos Martins:** estrutura da solução; `Veiculo`; demonstração da Sprint 1; `ConfiguradorSistema`; product backlog. *Previsto na Sprint 4:* menu de console.
-- **Victor Bryan Ferreira Lopes:** testes da Sprint 1; `Frota`; `RealizarManutencao`; diagramas das sprints 1 a 3; demonstrações das sprints 2 e 3. *Previsto na Sprint 4:* `Veiculo` abstrata e `IImprimivel`.
+- **Gabriel Henrique Duarte Ferraz:** CI e fluxo de validação; `Motorista`–`CNH`; `Carro`/`Patinete`; `CalcularAluguel`; `Locacao` e `ValorTotal`; evidências das sprints 1 a 3. *Sprint 4:* `IEletrico`, `CarroEletrico` e `Patinete` elétrico (#26); rascunho do guia de instalação.
+- **João Pedro dos Santos Martins:** estrutura da solução; `Veiculo`; demonstração da Sprint 1; `ConfiguradorSistema`; product backlog. *Sprint 4:* `IImprimivel` (#38); `CadastroService` e seus testes (#40); demonstração atrás de `--demo` (#41); menu de console (#42).
+- **Victor Bryan Ferreira Lopes:** testes da Sprint 1; `Frota`; `RealizarManutencao`; diagramas das sprints 1 a 3; demonstrações das sprints 2 e 3. *Sprint 4:* `Veiculo` abstrata (#36); testes de `IImprimivel` (#39); diagrama final (#43); guia de instalação final; demonstração e evidências finais (#44).
 
 **Cada um (~10 s):** uma frase sobre a parte que mais gostou de construir.
 
@@ -202,6 +205,9 @@ foreach (Veiculo v in frota.Veiculos)
 | Como vocês testam membros estáticos? | João | O paralelismo do xUnit fica desligado na assembly inteira (`DisableTestParallelization`) e cada teste começa e termina com `ConfiguradorSistema.Reiniciar()`. |
 | Por que `decimal` e não `double`? | João | Dinheiro exige precisão decimal exata. |
 | Como garantem que cada um fez a sua parte? | Todos | Commits individuais, PRs com revisão cruzada e o histórico no GitHub. |
+| O `CarroEletrico` não tem preço diferente? | Gabriel | Não: ele herda a regra de aluguel do `Carro`. O que o diferencia é a bateria (`NivelBateria` e `Recarregar()`), que vem da interface `IEletrico`, compartilhada também com o `Patinete`. |
+| Por que o menu não cadastra motorista nem faz locação? | João | O escopo do menu (RF10) é cadastrar e consultar veículos. Motorista, CNH e locação têm testes próprios e aparecem na demonstração automática (`--demo`). |
+| Como testaram o menu? | João | A lógica foi separada no `CadastroService` e tem 18 testes; o menu só lê e mostra, e foi verificado manualmente pelo roteiro do guia de instalação. |
 
 ## Checklist do ensaio
 
